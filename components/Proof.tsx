@@ -13,7 +13,8 @@ function read(): Reading | null {
   if (reading) return reading;
   const paint = performance.getEntriesByName("first-contentful-paint")[0]?.startTime;
   const page = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-  const ms = paint ?? page?.domContentLoadedEventEnd;
+  // Until the first paint is on record there is nothing honest to show.
+  const ms = paint ?? (document.readyState === "complete" ? page?.domContentLoadedEventEnd : undefined);
   if (!ms) return null;
   const hosts = new Set(
     performance
@@ -29,12 +30,20 @@ function read(): Reading | null {
   };
   return reading;
 }
-const never = () => () => {};
+const watch = (changed: () => void) => {
+  const paints = new PerformanceObserver(changed);
+  paints.observe({ type: "paint", buffered: true });
+  window.addEventListener("load", changed);
+  return () => {
+    paints.disconnect();
+    window.removeEventListener("load", changed);
+  };
+};
 
 /** Evidence instead of adjectives: what this very page did on the visitor's device. */
 export function Proof() {
   const root = useRef<HTMLElement>(null);
-  const now = useSyncExternalStore(never, read, () => null);
+  const now = useSyncExternalStore(watch, read, () => null);
 
   useGSAP(
     () => {
@@ -50,17 +59,19 @@ export function Proof() {
     { scope: root, dependencies: [!!now], revertOnUpdate: true },
   );
 
-  const facts = now && [
+  // The space is held from the start, so a link to a later section lands in the right place.
+  const { seconds, others, cookies } = now ?? { seconds: 0, others: 0, cookies: 0 };
+  const facts = [
     {
-      value: now.seconds < 9.95 ? now.seconds.toFixed(1) : String(Math.round(now.seconds)),
+      value: seconds < 9.95 ? seconds.toFixed(1) : String(Math.round(seconds)),
       unit: "s",
       text: "from asking for this site to seeing it, on your device and your connection",
     },
     {
-      value: String(now.others),
-      text: now.others === 1 ? "other company was told you came here" : "other companies were told you came here",
+      value: String(others),
+      text: others === 1 ? "other company was told you came here" : "other companies were told you came here",
     },
-    { value: String(now.cookies), text: now.cookies === 1 ? "cookie was left behind" : "cookies were left behind" },
+    { value: String(cookies), text: cookies === 1 ? "cookie was left behind" : "cookies were left behind" },
   ];
 
   return (
@@ -73,27 +84,25 @@ export function Proof() {
             Check this page
           </SplitHeading>
           <p>
-            {now && "Your browser measured these a moment ago. "}
+            <span className={styles.live}>Your browser measured these a moment ago. </span>
             Every page here also works from the keyboard alone, holds still for people who prefer less motion, and can be
             read with scripts turned off. We’d build yours the same way.
           </p>
         </div>
-        {facts && (
-          <ul className={styles.facts}>
-            {facts.map((f) => (
-              <li key={f.text} data-item>
-                <span data-rule className={styles.rule} />
-                <p className={styles.value}>
-                  <span data-line>
-                    {f.value}
-                    {f.unit && <small>{f.unit}</small>}
-                  </span>
-                </p>
-                <p className={styles.text}>{f.text}</p>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul className={styles.facts} data-ready={!!now} aria-hidden={!now}>
+          {facts.map((f) => (
+            <li key={f.text} data-item>
+              <span data-rule className={styles.rule} />
+              <p className={styles.value}>
+                <span data-line>
+                  {f.value}
+                  {f.unit && <small>{f.unit}</small>}
+                </span>
+              </p>
+              <p className={styles.text}>{f.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

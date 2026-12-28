@@ -97,6 +97,11 @@ textarea {
   border-radius: 2px;
 }
 
+/* Sections take focus when a link jumps to them. That is for the reading order, not for show. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 ::selection {
   background: var(--acorn);
   color: var(--canopy);

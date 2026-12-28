@@ -23,6 +23,17 @@
   margin-top: clamp(72px, 11vw, 180px);
 }
 
+.facts[data-ready="false"] {
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .live,
+  .facts {
+    display: none;
+  }
+}
+
 .facts > li {
   position: relative;
   display: flex;

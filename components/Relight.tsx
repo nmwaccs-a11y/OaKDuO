@@ -170,6 +170,9 @@ export function Relight({
         let since = 0;
         let last = 0;
         let split = -1;
+        let tick = 0;
+        let waited = 0;
+        let judged = 0;
         const move = (e: PointerEvent) => {
           if (e.pointerType === "touch") return;
           const home = host.getBoundingClientRect();
@@ -189,9 +192,23 @@ export function Relight({
           frame = requestAnimationFrame(draw);
           if (!ready || !visible) return;
           if (!since) since = now;
+          // A device that cannot keep up gets the plain picture back, rather than a slow page.
+          if (tick && now - tick < 1000 && judged < 30) {
+            waited += now - tick;
+            judged++;
+            if (waited > 1350) {
+              cancelAnimationFrame(frame);
+              delete canvas.dataset.ready;
+              return;
+            }
+          }
+          tick = now;
+          const drifting = !touched || now - touched > 6000;
+          // Drifting is slow enough for half the frames, which spares a phone's battery.
+          if (drifting && !dirty && split === (parted?.current ?? 0) && now - last < 30) return;
           const step = Math.min(50, now - last);
           last = now;
-          if (!touched || now - touched > 6000) {
+          if (drifting) {
             const t = (now - since) / 1000;
             goal.x = info.seam + Math.sin(t * 0.34 + 0.2) * 0.34;
             goal.y = 0.32 + Math.sin(t * 0.23 + 1.1) * 0.3;
