@@ -20,6 +20,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   const lenis = useRef<Lenis | null>(null);
   const doors = useRef<HTMLDivElement>(null);
   const covering = useRef(false);
+  const opening = useRef<gsap.core.Timeline | null>(null);
   const target = useRef<string | null>(null);
 
   useEffect(() => {
@@ -65,12 +66,13 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       }
       if (!covering.current || !doors.current) return;
       const [left, right] = doors.current.children;
-      gsap
+      covering.current = false;
+      opening.current = gsap
         .timeline({
           delay: 0.12,
           defaults: { duration: 1.15, ease: "door" },
           onComplete: () => {
-            covering.current = false;
+            opening.current = null;
             gsap.set(doors.current, { visibility: "hidden" });
             lenis.current?.start();
           },
@@ -121,11 +123,20 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       lenis.current?.stop();
       doors.current.removeAttribute("data-intro");
       const [left, right] = doors.current.children;
+      // Asked for another page while still opening: close again from wherever the doors are.
+      if (opening.current) {
+        opening.current.kill();
+        opening.current = null;
+        gsap.set("#main", { clearProps: "transform" });
+      } else {
+        gsap.set(left, { xPercent: -101 });
+        gsap.set(right, { xPercent: 101 });
+      }
       gsap.set(doors.current, { visibility: "visible" });
       gsap
         .timeline({ defaults: { duration: 0.95, ease: "door", overwrite: true }, onComplete: push })
-        .fromTo(left, { xPercent: -101 }, { xPercent: 0 }, 0)
-        .fromTo(right, { xPercent: 101 }, { xPercent: 0 }, 0)
+        .to(left, { xPercent: 0 }, 0)
+        .to(right, { xPercent: 0 }, 0)
         .to({}, { duration: 0.12 });
     },
     [router, scrollToHash],
