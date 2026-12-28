@@ -1,101 +1,75 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
-import { gsap, MOTION, POINTER, useGSAP } from "@/lib/gsap";
-import { services, type Tone } from "@/lib/services";
+import { DESKTOP, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { services } from "@/lib/services";
 import { Link } from "./Motion";
-import { ServiceIcon } from "./ServiceIcon";
+import { Picture } from "./Picture";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./Services.module.css";
 
-/** Icon colours that stay readable on each background. */
-export const TONES: Record<Tone, { ground: string; text: string; line: string; solid: string }> = {
-  canopy: { ground: "var(--canopy)", text: "var(--sapwood)", line: "var(--acorn)", solid: "var(--catkin)" },
-  leaf: { ground: "var(--leaf)", text: "var(--sapwood)", line: "var(--sapwood)", solid: "var(--catkin)" },
-  catkin: { ground: "var(--catkin)", text: "var(--canopy)", line: "var(--canopy)", solid: "var(--canopy)" },
-  acorn: { ground: "var(--acorn)", text: "var(--canopy)", line: "var(--canopy)", solid: "var(--canopy)" },
-};
-
 export function Services() {
   const root = useRef<HTMLElement>(null);
-  const card = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-
-      mm.add(MOTION, () => {
-        gsap.utils.toArray<HTMLElement>("[data-row]").forEach((row) => {
-          gsap.from(row.querySelector("[data-rule]"), {
-            scaleX: 0,
-            duration: 1.1,
-            ease: "power3.out",
-            scrollTrigger: { trigger: row, start: "top 92%", once: true },
-          });
-          gsap.from(row.querySelectorAll("[data-rise]"), {
-            y: 46,
-            opacity: 0,
-            duration: 0.9,
-            ease: "power3.out",
-            stagger: 0.07,
-            scrollTrigger: { trigger: row, start: "top 90%", once: true },
-          });
-        });
-      });
-
-      // A card with the service's icon travels with the pointer over the list.
-      mm.add(`(min-width: 900px) and ${POINTER}`, () => {
-        const el = card.current!;
-        const list = root.current!.querySelector<HTMLElement>("ul")!;
-        const faces = gsap.utils.toArray<HTMLElement>("[data-face]");
-        gsap.set(el, { xPercent: -50, yPercent: -50, scale: 0 });
-        gsap.set(faces, { yPercent: 101 });
-        const x = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3" });
-        const y = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3" });
-        const tilt = gsap.quickTo(el, "rotation", { duration: 0.7, ease: "power3" });
-        let current = -1;
-        let lastX = 0;
+      // One tall picture beside the list. Whichever row is in the middle, or under the pointer, opens in it.
+      mm.add(DESKTOP, () => {
+        const rows = gsap.utils.toArray<HTMLElement>("[data-row]");
+        const plates = gsap.utils.toArray<HTMLElement>("[data-plate]");
+        let current = 0;
+        let top = 1;
+        let hovering = false;
+        rows[0].dataset.active = "true";
+        root.current!.dataset.live = "true";
+        gsap.set(plates[0], { zIndex: top });
 
         const show = (index: number) => {
           if (index === current) return;
-          const down = index > current;
-          const old = faces[current];
-          if (old) gsap.to(old, { yPercent: down ? -101 : 101, duration: 0.55, ease: "power3.out", overwrite: true });
-          gsap.fromTo(
-            faces[index],
-            { yPercent: old ? (down ? 101 : -101) : 0 },
-            { yPercent: 0, duration: 0.55, ease: "power3.out", overwrite: true },
-          );
-          const halves = faces[index].querySelectorAll("[data-half]");
-          gsap.fromTo(halves, { x: (i) => (i ? 22 : -22) }, { x: 0, duration: 0.8, ease: "back.out(1.6)", overwrite: true });
+          delete rows[current].dataset.active;
+          rows[index].dataset.active = "true";
           current = index;
+          const plate = plates[index];
+          gsap.set(plate, { zIndex: ++top });
+          gsap.fromTo(
+            plate,
+            { clipPath: "inset(0% 50% 0% 50%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.05, ease: "door", overwrite: true },
+          );
+          gsap.fromTo(plate.querySelector("img"), { scale: 1.25 }, { scale: 1.02, duration: 1.7, ease: "rest", overwrite: true });
         };
-        const move = (e: PointerEvent) => {
-          const home = list.getBoundingClientRect();
-          const row = (e.target as Element).closest<HTMLElement>("[data-row]");
-          const px = e.clientX - home.left;
-          const py = e.clientY - home.top;
-          if (current < 0) {
-            x(px, px);
-            y(py, py);
-            gsap.to(el, { scale: 1, duration: 0.5, ease: "power3.out", overwrite: "auto" });
-          }
-          x(px);
-          y(py);
-          tilt(gsap.utils.clamp(-14, 14, (px - lastX) * 0.7));
-          lastX = px;
-          if (row) show(Number(row.dataset.row));
+        rows.forEach((row, i) =>
+          ScrollTrigger.create({
+            trigger: row,
+            start: "top 54%",
+            end: "bottom 54%",
+            onToggle: (self) => {
+              if (self.isActive && !hovering) show(i);
+            },
+          }),
+        );
+        const list = rows[0].parentElement!;
+        const over = (e: Event) => {
+          const row = (e.target as Element).closest<HTMLElement>("a")?.closest<HTMLElement>("[data-row]");
+          hovering = !!row;
+          if (row) show(rows.indexOf(row));
         };
         const leave = () => {
-          gsap.to(el, { scale: 0, duration: 0.4, ease: "power3.in", overwrite: "auto" });
-          gsap.to(faces, { yPercent: 101, duration: 0, delay: 0.4, overwrite: true });
-          current = -1;
+          hovering = false;
         };
-        list.addEventListener("pointermove", move);
+        list.addEventListener("pointerover", over);
+        list.addEventListener("focusin", over);
         list.addEventListener("pointerleave", leave);
+        window.addEventListener("wheel", leave, { passive: true });
         return () => {
-          list.removeEventListener("pointermove", move);
+          list.removeEventListener("pointerover", over);
+          list.removeEventListener("focusin", over);
           list.removeEventListener("pointerleave", leave);
+          window.removeEventListener("wheel", leave);
+          delete root.current?.dataset.live;
+          rows.forEach((row) => delete row.dataset.active);
         };
       });
     },
@@ -104,34 +78,32 @@ export function Services() {
 
   return (
     <section ref={root} id="services" tabIndex={-1} className={styles.services}>
-      <div className="wrap">
-        <SplitHeading className={styles.heading}>If it runs on a screen and solves a problem, we make it</SplitHeading>
-        <div className={styles.listBox}>
-          <ul>
-            {services.map((s, i) => (
-              <li key={s.slug} data-row={i} className={styles.row}>
-                <span data-rule className={styles.rule} />
-                <Link href={`/services/${s.slug}`} className={styles.link}>
-                  <span data-rise className={styles.icon}>
-                    <ServiceIcon name={s.icon} />
-                  </span>
-                  <h3 data-rise>
-                    <span>{s.title}</span>
-                  </h3>
-                  <p data-rise>{s.line}</p>
-                </Link>
-              </li>
+      <div className={`wrap ${styles.intro}`}>
+        <SplitHeading>If it runs on a screen and solves a problem, we make it</SplitHeading>
+      </div>
+      <div className={`wrap ${styles.grid}`}>
+        <ul className={styles.list}>
+          {services.map((s) => (
+            <li key={s.slug} data-row className={styles.row}>
+              <Link href={`/services/${s.slug}`} className={styles.link}>
+                <span className={styles.small}>
+                  <Picture src={`/art/${s.art}/still.webp`} alt="" sizes="92vw" focus="92%" className={styles.smallFrame} />
+                </span>
+                <h3>{s.title}</h3>
+                <span className={styles.more}>
+                  <span>{s.line}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className={styles.stand} aria-hidden="true">
+          <div className={styles.plates}>
+            {services.map((s) => (
+              <div key={s.slug} data-plate className={styles.plate}>
+                <Image src={`/art/${s.art}/still.webp`} alt="" fill sizes="(max-width: 899px) 1px, 76vw" quality={82} />
+              </div>
             ))}
-          </ul>
-          <div ref={card} className={styles.card} aria-hidden="true">
-            {services.map((s) => {
-              const tone = TONES[s.tone];
-              return (
-                <div key={s.slug} data-face style={{ background: tone.ground }}>
-                  <ServiceIcon name={s.icon} line={tone.line} solid={tone.solid} detail={tone.ground} />
-                </div>
-              );
-            })}
           </div>
         </div>
       </div>

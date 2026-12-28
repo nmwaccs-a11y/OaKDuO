@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: service.title,
     description: service.intro,
     alternates: { canonical: path },
-    openGraph: { title: service.headline, description: service.intro, url: path },
-    twitter: { title: service.headline, description: service.intro },
+    openGraph: { title: service.headline.join(" "), description: service.intro, url: path },
+    twitter: { title: service.headline.join(" "), description: service.intro },
   };
 }
 

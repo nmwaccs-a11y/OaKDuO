@@ -1,16 +1,34 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { DESKTOP, gsap, useGSAP } from "@/lib/gsap";
-import ledger from "@/public/work/ledger.webp";
-import { AcornScene } from "./AcornScene";
 import { ButtonLink } from "./Button";
-import { IdentityTiles } from "./IdentityTiles";
+import { Picture } from "./Picture";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./Work.module.css";
 
-const SIZES = "(min-width: 900px) 64vw, 92vw";
+const SIZES = "(min-width: 900px) 74vw, 92vw";
+
+const PIECES = [
+  {
+    title: "Ledger",
+    text: "ERP concept. The day’s orders and the shelf that’s about to run out, on one screen.",
+    src: "/art/studio/ledger.webp",
+    alt: "A brass-edged screen on an oak shelf showing an ERP overview: open orders, value to ship, a list of orders and stock levels with low items marked",
+  },
+  {
+    title: "Worlds with deep roots",
+    text: "Game concept. A small oak hero, out late under a moon with growth rings.",
+    src: "/art/studio/world.webp",
+    alt: "A game scene in carved relief: a smiling acorn stands on dark green hills under a pale moon ringed like a tree",
+  },
+  {
+    title: "OaKDuO",
+    text: "Our own identity: growth rings on one side, an oak leaf on the other, one O between them.",
+    src: "/art/studio/identity.webp",
+    alt: "OaKDuO business cards on a slice of oak: dark green with the mark in brass, ivory with the full logo in green",
+  },
+];
 
 export function Work() {
   const root = useRef<HTMLElement>(null);
@@ -31,18 +49,18 @@ export function Work() {
             pin: stage.current,
             start: "top top",
             end: () => `+=${distance()}`,
-            scrub: 0.5,
+            scrub: 0.9,
             invalidateOnRefresh: true,
           },
         });
-        gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
+        gsap.utils.toArray<HTMLElement>("[data-panel] img").forEach((el) => {
           gsap.fromTo(
             el,
-            { xPercent: -4 },
+            { xPercent: -3.4 },
             {
-              xPercent: 4,
+              xPercent: 3.4,
               ease: "none",
-              scrollTrigger: { trigger: el.parentElement, containerAnimation: slide, start: "left right", end: "right left", scrub: true },
+              scrollTrigger: { trigger: el.closest("[data-panel]"), containerAnimation: slide, start: "left right", end: "right left", scrub: true },
             },
           );
         });
@@ -78,42 +96,21 @@ export function Work() {
             </p>
           </div>
 
-          <article data-panel className={styles.panel}>
-            <div className={styles.picture} style={{ background: "var(--catkin)" }}>
-              <div data-drift className={styles.drift}>
-                <Image
-                  src={ledger}
-                  alt="An ERP overview screen: open orders, value to ship, a list of orders with their status, and stock levels with low items marked"
-                  sizes={SIZES}
-                  className={styles.shot}
-                />
+          {PIECES.map((p) => (
+            <article key={p.title} data-panel className={styles.panel}>
+              <div className={styles.picture}>
+                <Picture src={p.src} alt={p.alt} sizes={SIZES} drift={false} className={styles.shot} />
               </div>
-            </div>
-            <h3>Ledger</h3>
-            <p>ERP concept. The day’s orders and the shelf that’s about to run out, on one screen.</p>
-          </article>
-
-          <article data-panel className={styles.panel}>
-            <div className={styles.picture}>
-              <AcornScene />
-            </div>
-            <h3>Worlds with deep roots</h3>
-            <p>Game concept. Go on, press the acorn.</p>
-          </article>
-
-          <article data-panel className={styles.panel}>
-            <div className={styles.picture}>
-              <IdentityTiles />
-            </div>
-            <h3>OaKDuO</h3>
-            <p>Our own identity: growth rings on one side, an oak leaf on the other, one O between them.</p>
-          </article>
+              <div className={styles.caption}>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </div>
+            </article>
+          ))}
 
           <div data-panel className={styles.next}>
             <p>The next one could be yours.</p>
-            <ButtonLink href="/#contact" variant="canopy">
-              Start a project
-            </ButtonLink>
+            <ButtonLink href="/#contact">Start a project</ButtonLink>
           </div>
         </div>
       </div>

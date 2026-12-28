@@ -1,0 +1,69 @@
+.material {
+  position: relative;
+  background: var(--plaster);
+  color: var(--sapwood);
+}
+
+.room {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+}
+
+.frame,
+.shade {
+  position: absolute;
+  inset: 0;
+}
+
+.frame {
+  background: var(--night);
+}
+
+.image {
+  object-fit: cover;
+  object-position: 42% 50%;
+}
+
+.shade {
+  background: linear-gradient(to top, rgb(6 18 14 / 0.86), rgb(6 18 14 / 0) 62%);
+}
+
+.copy {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 6vw, 120px);
+  padding-bottom: clamp(32px, 6.4vh, 72px);
+}
+
+.copy h2 {
+  font-size: clamp(35px, min(5.4vw, 11vh), 124px);
+  text-wrap: nowrap;
+}
+
+.copy p {
+  max-width: 27em;
+}
+
+@media (max-width: 859px) {
+  .copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  .material {
+    height: 220vh;
+    height: 220svh;
+  }
+
+  .room {
+    position: sticky;
+    top: 0;
+  }
+}

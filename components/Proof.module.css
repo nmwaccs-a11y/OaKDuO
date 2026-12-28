@@ -1,0 +1,73 @@
+.proof {
+  padding: var(--band) 0;
+  background: var(--plaster);
+  color: var(--canopy);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(28px, 7vw, 140px);
+}
+
+.top h2 {
+  max-width: none;
+  font-size: clamp(36px, 4.1vw, 100px);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 80px);
+  margin-top: clamp(72px, 11vw, 180px);
+}
+
+.facts > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 22px;
+}
+
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--canopy);
+  transform-origin: left;
+}
+
+.value {
+  overflow: hidden;
+  font: 200 clamp(84px, 14vw, 270px) / 1 var(--font-display);
+  letter-spacing: -0.075em;
+  font-variant-numeric: lining-nums;
+}
+
+.value span {
+  display: block;
+  padding-bottom: 0.06em;
+}
+
+.facts small {
+  margin-left: 0.12em;
+  font-size: 0.34em;
+  letter-spacing: 0;
+}
+
+.text {
+  max-width: 17em;
+}
+
+@media (max-width: 859px) {
+  .top,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts {
+    gap: 40px;
+  }
+}

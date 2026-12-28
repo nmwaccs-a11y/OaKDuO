@@ -7,3 +7,7 @@ next-env.d.ts
 !.env.example
 .vercel
 .DS_Store
+studio/out
+studio/v
+studio/oak*
+studio/__pycache__

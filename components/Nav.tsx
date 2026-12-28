@@ -1,5 +1,7 @@
 "use client";
 
+import { TONES } from "@/lib/art";
+import { getService, services } from "@/lib/services";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "./Button";
@@ -56,12 +58,15 @@ export function Nav() {
   }, [open]);
 
   const close = () => setOpen(false);
+  // Clear over the picture at the top of a page, in ink that reads on that picture.
+  const service = getService(pathname.split("/").pop() ?? "");
+  const ink = top && !open && service && TONES[service.tone].light ? "dark" : "light";
 
   return (
-    <header className={styles.header} data-hidden={hidden && !open} data-open={open} data-clear={top && pathname === "/"}>
+    <header className={styles.header} data-hidden={hidden && !open} data-open={open} data-clear={top} data-ink={ink}>
       <nav aria-label="Main" className={`wrap ${styles.bar}`}>
         <Link href="/" className={styles.logo} onClick={close} aria-label="OaKDuO Technologies, home">
-          <Logo full />
+          <Logo full rings={ink === "dark" ? "currentColor" : undefined} leaf={ink === "dark" ? "currentColor" : undefined} />
         </Link>
         <div ref={panel} id="menu" className={styles.panel}>
           <ul className={styles.links}>
@@ -75,7 +80,16 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <ButtonLink href={pathname === "/" ? "/#contact" : `${pathname}#contact`} onClick={close}>
+          <ul className={styles.services}>
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} onClick={close}>
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ButtonLink href={pathname === "/" ? "/#contact" : `${pathname}#contact`} variant="glass" onClick={close}>
             Start a project
           </ButtonLink>
         </div>

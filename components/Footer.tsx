@@ -19,9 +19,9 @@ export function Footer() {
       mm.add(MOTION, () => {
         gsap.from("[data-letter]", {
           yPercent: 115,
-          duration: 1.1,
-          ease: "power4.out",
-          stagger: 0.07,
+          duration: 1.7,
+          ease: "rest",
+          stagger: 0.09,
           scrollTrigger: { trigger: `.${styles.word}`, start: "top 96%" },
         });
         gsap.from("[data-foot-ring]", {
@@ -44,8 +44,8 @@ export function Footer() {
   return (
     <footer ref={root} className={styles.footer}>
       <svg viewBox="-330 -330 325 660" aria-hidden="true" className={styles.rings}>
-        {[104, 134, 164, 194, 224, 254, 284, 314].map((r) => (
-          <path key={r} data-foot-ring d={halfRing(r)} fill="none" stroke="var(--canopy-lift)" strokeWidth="20" />
+        {[44, 74, 104, 134, 164, 194, 224, 254, 284, 314].map((r) => (
+          <path key={r} data-foot-ring d={halfRing(r)} fill="none" stroke="#2a5246" strokeWidth="1.2" />
         ))}
       </svg>
       <div className={`wrap ${styles.top}`}>

@@ -100,7 +100,7 @@ export function Contact({ topic, heading = "What’s slowing you down?" }: { top
         {status === "sent" ? (
           <div ref={thanks} tabIndex={-1} role="status" className={styles.sent}>
             <svg viewBox="-84 -84 168 168" aria-hidden="true">
-              <DrawnMark rings="var(--canopy)" leaf="var(--canopy)" />
+              <DrawnMark rings="var(--acorn)" leaf="var(--catkin)" />
             </svg>
             <h3>Got it. Thank you.</h3>
             <p>Your message is with us. We’ll reply to the address you gave.</p>

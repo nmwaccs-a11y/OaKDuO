@@ -28,9 +28,9 @@ export function SplitHeading({
         onSplit: (self) =>
           gsap.from(self.lines, {
             yPercent: 120,
-            duration: 1,
-            ease: "power4.out",
-            stagger: 0.09,
+            duration: 1.6,
+            ease: "rest",
+            stagger: 0.11,
             scrollTrigger: { trigger: ref.current, start: "top 86%", once: true },
           }),
       });

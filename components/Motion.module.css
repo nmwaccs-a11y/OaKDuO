@@ -1,4 +1,5 @@
-.wipe {
+/* Two doors that meet at the logo's gap. Closed, they are the logo. */
+.doors {
   position: fixed;
   inset: 0;
   z-index: 90;
@@ -7,25 +8,64 @@
   pointer-events: none;
 }
 
-.wipe i {
+.left,
+.right {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 150vmax;
-  height: 150vmax;
-  margin: -75vmax 0 0 -75vmax;
-  border-radius: 50%;
-  transform: scale(0);
+  top: 0;
+  bottom: 0;
+  width: 50.05%;
+  display: flex;
+  align-items: center;
+  background: var(--night);
 }
 
-.wipe i:nth-child(1) {
-  background: var(--acorn);
+.left {
+  left: 0;
+  justify-content: flex-end;
 }
 
-.wipe i:nth-child(2) {
-  background: var(--catkin);
+.right {
+  right: 0;
 }
 
-.wipe i:nth-child(3) {
-  background: var(--canopy);
+.doors svg {
+  flex: none;
+  height: clamp(96px, 19vh, 190px);
+  width: auto;
+}
+
+/* First visit: the doors are already closed, and open on their own. */
+@media (prefers-reduced-motion: no-preference) {
+  .doors[data-intro] {
+    animation: gone 0s 1.75s both;
+  }
+
+  .doors[data-intro] .left {
+    animation: part-left 1.2s 0.5s var(--door) both;
+  }
+
+  .doors[data-intro] .right {
+    animation: part-right 1.2s 0.5s var(--door) both;
+  }
+}
+
+@keyframes gone {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes part-left {
+  to {
+    transform: translateX(-101%);
+  }
+}
+
+@keyframes part-right {
+  to {
+    transform: translateX(101%);
+  }
 }

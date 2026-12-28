@@ -5,7 +5,7 @@ import { gsap, POINTER, useGSAP } from "@/lib/gsap";
 import { Link } from "./Motion";
 import styles from "./Button.module.css";
 
-type Variant = "catkin" | "canopy" | "outline";
+type Variant = "catkin" | "canopy" | "glass";
 
 /** Pulls gently towards the pointer. Does nothing on touch or with reduced motion. */
 function useMagnet<T extends HTMLElement>() {
@@ -15,14 +15,14 @@ function useMagnet<T extends HTMLElement>() {
     if (!el) return;
     const mm = gsap.matchMedia();
     mm.add(POINTER, () => {
-      const x = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3" });
-      const y = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3" });
+      const x = gsap.quickTo(el, "x", { duration: 0.9, ease: "power3" });
+      const y = gsap.quickTo(el, "y", { duration: 0.9, ease: "power3" });
       const move = (e: PointerEvent) => {
         const r = el.getBoundingClientRect();
         const tx = Number(gsap.getProperty(el, "x"));
         const ty = Number(gsap.getProperty(el, "y"));
-        x((e.clientX - (r.left - tx + r.width / 2)) * 0.28);
-        y((e.clientY - (r.top - ty + r.height / 2)) * 0.36);
+        x((e.clientX - (r.left - tx + r.width / 2)) * 0.2);
+        y((e.clientY - (r.top - ty + r.height / 2)) * 0.28);
       };
       const leave = () => {
         x(0);
@@ -39,23 +39,38 @@ function useMagnet<T extends HTMLElement>() {
   return ref;
 }
 
+function Face({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <span className={styles.label}>{children}</span>
+      <span className={styles.tip} aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 12h15M13 5.5 19.5 12 13 18.5" />
+        </svg>
+        <svg viewBox="0 0 24 24">
+          <path d="M4 12h15M13 5.5 19.5 12 13 18.5" />
+        </svg>
+      </span>
+    </>
+  );
+}
+
+/** Two halves either side of a gap, like the logo. The gap opens a little under the pointer. */
 export function ButtonLink({
   href,
   variant = "catkin",
   children,
-  className = "",
   onClick,
 }: {
   href: string;
   variant?: Variant;
   children: React.ReactNode;
-  className?: string;
   onClick?: () => void;
 }) {
   const ref = useMagnet<HTMLAnchorElement>();
   return (
-    <Link ref={ref} href={href} onClick={onClick} className={`${styles.button} ${styles[variant]} ${className}`}>
-      <span>{children}</span>
+    <Link ref={ref} href={href} onClick={onClick} className={`${styles.button} ${styles[variant]}`}>
+      <Face>{children}</Face>
     </Link>
   );
 }
@@ -63,17 +78,8 @@ export function ButtonLink({
 export function SubmitButton({ children, disabled }: { children: React.ReactNode; disabled?: boolean }) {
   const ref = useMagnet<HTMLButtonElement>();
   return (
-    <button ref={ref} type="submit" disabled={disabled} className={`${styles.button} ${styles.canopy}`}>
-      <span>{children}</span>
+    <button ref={ref} type="submit" disabled={disabled} className={`${styles.button} ${styles.catkin}`}>
+      <Face>{children}</Face>
     </button>
-  );
-}
-
-/** Looks like a button, for the decorative copy under the cursor. */
-export function ButtonGhost({ variant, children }: { variant: Variant; children: React.ReactNode }) {
-  return (
-    <span className={`${styles.button} ${styles[variant]}`}>
-      <span>{children}</span>
-    </span>
   );
 }

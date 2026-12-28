@@ -5,6 +5,7 @@ import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, type ComponentProps } from "react";
 import { gsap, MOTION, ScrollTrigger } from "@/lib/gsap";
+import { LEAF, RINGS } from "@/lib/mark";
 import styles from "./Motion.module.css";
 
 type Go = (href: string) => void;
@@ -12,19 +13,19 @@ const MotionContext = createContext<Go | null>(null);
 
 const samePage = (url: URL) => url.pathname === window.location.pathname;
 
-/** Smooth scrolling, scroll position after navigation, and the ring wipe between pages. */
+/** Smooth scrolling, scroll position after navigation, and the doors between pages: they close to form the logo. */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const lenis = useRef<Lenis | null>(null);
-  const wipe = useRef<HTMLDivElement>(null);
+  const doors = useRef<HTMLDivElement>(null);
   const covering = useRef(false);
   const target = useRef<string | null>(null);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION, () => {
-      const instance = new Lenis({ lerp: 0.11, anchors: false });
+      const instance = new Lenis({ lerp: 0.085, anchors: false });
       lenis.current = instance;
       instance.on("scroll", ScrollTrigger.update);
       const raf = (time: number) => instance.raf(time * 1000);
@@ -62,19 +63,21 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
         target.current = null;
         document.getElementById("main")?.focus({ preventScroll: true });
       }
-      if (!covering.current || !wipe.current) return;
-      const rings = wipe.current.children;
-      gsap.to(rings, {
-        scale: 0,
-        duration: 0.7,
-        ease: "power3.inOut",
-        stagger: { each: 0.07, from: "end" },
-        onComplete: () => {
-          covering.current = false;
-          gsap.set(wipe.current, { visibility: "hidden" });
-          lenis.current?.start();
-        },
-      });
+      if (!covering.current || !doors.current) return;
+      const [left, right] = doors.current.children;
+      gsap
+        .timeline({
+          delay: 0.12,
+          defaults: { duration: 1.15, ease: "door" },
+          onComplete: () => {
+            covering.current = false;
+            gsap.set(doors.current, { visibility: "hidden" });
+            lenis.current?.start();
+          },
+        })
+        .to(left, { xPercent: -101 }, 0)
+        .to(right, { xPercent: 101 }, 0)
+        .fromTo("#main", { scale: 1.05 }, { scale: 1, duration: 1.5, ease: "rest", clearProps: "transform" }, 0.1);
     });
     return () => cancelAnimationFrame(id);
   }, [pathname, scrollToHash]);
@@ -110,18 +113,20 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       if (covering.current) return;
       target.current = url.hash;
       const push = () => router.push(url.pathname + url.search + url.hash, { scroll: false });
-      if (!window.matchMedia(MOTION).matches || !wipe.current) {
+      if (!window.matchMedia(MOTION).matches || !doors.current) {
         push();
         return;
       }
       covering.current = true;
       lenis.current?.stop();
-      gsap.set(wipe.current, { visibility: "visible" });
-      gsap.fromTo(
-        wipe.current.children,
-        { scale: 0 },
-        { scale: 1, duration: 0.65, ease: "power3.inOut", stagger: 0.07, overwrite: true, onComplete: push },
-      );
+      doors.current.removeAttribute("data-intro");
+      const [left, right] = doors.current.children;
+      gsap.set(doors.current, { visibility: "visible" });
+      gsap
+        .timeline({ defaults: { duration: 0.95, ease: "door", overwrite: true }, onComplete: push })
+        .fromTo(left, { xPercent: -101 }, { xPercent: 0 }, 0)
+        .fromTo(right, { xPercent: 101 }, { xPercent: 0 }, 0)
+        .to({}, { duration: 0.12 });
     },
     [router, scrollToHash],
   );
@@ -129,16 +134,23 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   return (
     <MotionContext.Provider value={go}>
       {children}
-      <div ref={wipe} className={styles.wipe} aria-hidden="true">
-        <i />
-        <i />
-        <i />
+      <div ref={doors} className={styles.doors} data-intro="" aria-hidden="true">
+        <div className={styles.left}>
+          <svg viewBox="-84 -84 84 168">
+            <path d={RINGS} fill="var(--acorn)" />
+          </svg>
+        </div>
+        <div className={styles.right}>
+          <svg viewBox="0 -84 84 168">
+            <path d={LEAF} fill="var(--catkin)" />
+          </svg>
+        </div>
       </div>
     </MotionContext.Provider>
   );
 }
 
-/** next/link with the ring wipe. Modified clicks and new tabs behave as normal. */
+/** next/link with the doors. Modified clicks and new tabs behave as normal. */
 export function Link({ href, onClick, ...rest }: Omit<ComponentProps<typeof NextLink>, "href"> & { href: string }) {
   const go = useContext(MotionContext);
   return (

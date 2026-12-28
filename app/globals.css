@@ -1,4 +1,5 @@
 :root {
+  --night: #0a1f19;
   --canopy: #0e2a22;
   --canopy-lift: #143a2f;
   --leaf: #1b5a43;
@@ -8,14 +9,18 @@
   --bark: #9a4516;
   --moss: #4f6259;
   --lichen: #cdd5c8;
+  --plaster: #e7e4d6;
+  --brass: #c9a85a;
+  --quiet: #a9b8ad;
   --error: #b3301f;
   --font-display: var(--font-sora), "Century Gothic", sans-serif;
   --font-body: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
   --radius: 6px;
   --gutter: clamp(20px, 5vw, 80px);
-  --band: clamp(80px, 11vw, 168px);
-  --nav-h: 84px;
-  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --band: clamp(104px, 15vw, 240px);
+  --nav-h: 96px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --door: cubic-bezier(0.76, 0, 0.18, 1);
 }
 
 *,
@@ -26,14 +31,14 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--canopy);
+  background: var(--night);
 }
 
 body {
   margin: 0;
-  background: var(--sapwood);
+  background: var(--night);
   color: var(--canopy);
-  font: 400 17px/1.55 var(--font-body);
+  font: 400 18px/1.6 var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -60,9 +65,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
 }
 
 p {

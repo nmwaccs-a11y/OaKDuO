@@ -1,12 +1,17 @@
 "use client";
 
 import gsap from "gsap";
+import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, DrawSVGPlugin);
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, DrawSVGPlugin, CustomEase);
+
+/** The house curves: a heavy door closing, and a heavy thing coming to rest. */
+CustomEase.create("door", "0.76,0,0.18,1");
+CustomEase.create("rest", "0.16,1,0.3,1");
 
 /** Every animation lives behind one of these, so "reduce motion" gets a still page. */
 export const MOTION = "(prefers-reduced-motion: no-preference)";
