@@ -153,7 +153,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
         </div>
         <div className={styles.right}>
           <svg viewBox="0 -84 84 168">
-            <path d={LEAF} fill="var(--catkin)" />
+            <path d={LEAF} fill="var(--brass)" />
           </svg>
         </div>
       </div>

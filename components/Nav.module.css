@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  background: rgb(10 31 25 / 0.94);
+  background: rgb(29 21 17 / 0.95);
   color: var(--sapwood);
   transition:
     transform 0.9s var(--ease),
@@ -11,7 +11,7 @@
 }
 
 .header[data-ink="dark"] {
-  color: var(--canopy);
+  color: var(--umber);
 }
 
 .header[data-clear="true"] {
@@ -120,7 +120,7 @@
     flex-direction: column;
     align-items: stretch;
     justify-content: space-between;
-    background: var(--night);
+    background: var(--walnut);
     visibility: hidden;
     clip-path: inset(0 50%);
     transition:
@@ -146,7 +146,7 @@
     grid-template-columns: 1fr 1fr;
     margin-block: 28px auto;
     padding-top: 20px;
-    border-top: 1px solid rgb(243 245 236 / 0.18);
+    border-top: 1px solid rgb(246 241 232 / 0.18);
   }
 
   .services a {
@@ -156,8 +156,8 @@
   }
 
   .panel > a {
-    --face: var(--catkin);
-    color: var(--canopy);
+    --face: var(--brass);
+    color: var(--umber);
     margin-top: 28px;
   }
 

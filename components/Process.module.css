@@ -1,6 +1,6 @@
 .process {
   position: relative;
-  background: #0c241d;
+  background: var(--wall);
   color: var(--sapwood);
   outline: none;
 }
@@ -8,7 +8,7 @@
 .stage {
   position: relative;
   overflow: hidden;
-  background: #0c241d;
+  background: var(--wall);
 }
 
 .film {
@@ -126,8 +126,8 @@
 
   .stage[data-pinned] .shade {
     background:
-      linear-gradient(to top, #0c241d 31%, rgb(12 36 29 / 0) 46%),
-      linear-gradient(to bottom, #0c241d 9%, rgb(12 36 29 / 0) 26%);
+      linear-gradient(to top, var(--wall) 31%, rgb(12 36 29 / 0) 46%),
+      linear-gradient(to bottom, var(--wall) 9%, rgb(12 36 29 / 0) 26%);
   }
 
   .stage[data-pinned] .grid {

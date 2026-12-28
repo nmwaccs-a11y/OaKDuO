@@ -4,14 +4,14 @@
 
 .builds {
   padding: var(--band) 0;
-  background: var(--night);
+  background: var(--walnut);
   color: var(--sapwood);
 }
 
 /* The scene before this one is ivory on dark pages, so the pages alternate. */
 .builds[data-dark="false"] {
   background: var(--plaster);
-  color: var(--canopy);
+  color: var(--umber);
 }
 
 .builds h2 {

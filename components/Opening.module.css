@@ -1,12 +1,12 @@
 .opening {
   --under: var(--plaster);
-  --under-ink: var(--canopy);
+  --under-ink: var(--umber);
   position: relative;
   background: var(--under);
 }
 
 .opening[data-light="true"] {
-  --under: var(--night);
+  --under: var(--walnut);
   --under-ink: var(--sapwood);
 }
 
@@ -127,7 +127,7 @@
   width: 1px;
   visibility: hidden;
   background: linear-gradient(transparent, #f2dda0 22%, var(--brass) 60%, transparent);
-  box-shadow: 0 0 34px 6px rgb(201 168 90 / 0.32);
+  box-shadow: 0 0 34px 6px rgb(220 183 104 / 0.32);
   pointer-events: none;
 }
 

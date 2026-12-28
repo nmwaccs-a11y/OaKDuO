@@ -59,9 +59,9 @@
   cursor: progress;
 }
 
-.catkin {
-  --face: var(--catkin);
-  --ink: var(--canopy);
+.brass {
+  --face: var(--brass);
+  --ink: var(--umber);
 }
 
 /* For the nav: takes the colour of whatever it sits on. */
@@ -70,8 +70,8 @@
   --ink: inherit;
 }
 
-.canopy {
-  --face: var(--canopy);
+.umber {
+  --face: var(--umber);
   --ink: var(--sapwood);
 }
 
@@ -81,8 +81,8 @@
   }
 
   .glass:hover {
-    --face: var(--catkin);
-    color: var(--canopy);
+    --face: var(--brass);
+    color: var(--umber);
   }
 
   .button:hover .tip svg:first-child {

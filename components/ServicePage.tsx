@@ -36,7 +36,7 @@ export function ServiceHero({ service }: { service: Service }) {
       </h1>
       <div className={opening.lower}>
         <p>{service.intro}</p>
-        <ButtonLink href={`/services/${service.slug}#contact`} variant={TONES[service.tone].light ? "canopy" : "catkin"}>
+        <ButtonLink href={`/services/${service.slug}#contact`} variant={TONES[service.tone].light ? "umber" : "brass"}>
           Start a project
         </ButtonLink>
       </div>

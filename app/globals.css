@@ -1,17 +1,14 @@
 :root {
-  --night: #0a1f19;
-  --canopy: #0e2a22;
-  --canopy-lift: #143a2f;
-  --leaf: #1b5a43;
+  /* Green belongs to the pictures. The page itself is walnut, cream and brass. */
+  --walnut: #1d1511;
+  --umber: #2a1d16;
   --acorn: #e58a4c;
-  --catkin: #d9e85b;
-  --sapwood: #f3f5ec;
-  --bark: #9a4516;
-  --moss: #4f6259;
-  --lichen: #cdd5c8;
-  --plaster: #e7e4d6;
-  --brass: #c9a85a;
-  --quiet: #a9b8ad;
+  --brass: #dcb768;
+  --sapwood: #f6f1e8;
+  --plaster: #ece5d8;
+  --quiet: #b9ab9c;
+  --quiet-ink: #6a5a4c;
+  --wall: #0c241d; /* the lacquered wall in the pictures, for whatever touches one */
   --error: #b3301f;
   --font-display: var(--font-sora), "Century Gothic", sans-serif;
   --font-body: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
@@ -31,13 +28,13 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--night);
+  background: var(--walnut);
 }
 
 body {
   margin: 0;
-  background: var(--night);
-  color: var(--canopy);
+  background: var(--walnut);
+  color: var(--umber);
   font: 400 18px/1.6 var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -104,7 +101,7 @@ textarea {
 
 ::selection {
   background: var(--acorn);
-  color: var(--canopy);
+  color: var(--umber);
 }
 
 .wrap {
@@ -129,8 +126,8 @@ textarea {
   top: 12px;
   left: 12px;
   padding: 12px 18px;
-  background: var(--catkin);
-  color: var(--canopy);
+  background: var(--brass);
+  color: var(--umber);
   border-radius: var(--radius);
   transform: translateY(-200%);
 }

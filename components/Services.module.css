@@ -1,7 +1,7 @@
 .services {
   padding: var(--band) 0;
-  background: var(--night);
-  color: var(--sapwood);
+  background: var(--plaster);
+  color: var(--umber);
   outline: none;
 }
 
@@ -40,7 +40,7 @@
 .more {
   display: block;
   margin-top: 10px;
-  color: var(--quiet);
+  color: var(--quiet-ink);
 }
 
 .stand {
@@ -67,11 +67,11 @@
     display: grid;
     align-content: center;
     min-height: clamp(120px, 21vh, 230px);
-    border-top: 1px solid rgb(243 245 236 / 0.16);
+    border-top: 1px solid rgb(42 29 22 / 0.18);
   }
 
   .row:last-child .link {
-    border-bottom: 1px solid rgb(243 245 236 / 0.16);
+    border-bottom: 1px solid rgb(42 29 22 / 0.18);
   }
 
   .link h3 {
@@ -105,11 +105,11 @@
   }
 
   .services[data-live] .link h3 {
-    color: #789084;
+    color: #8d7d6d;
   }
 
   .services[data-live] .row[data-active] h3 {
-    color: var(--sapwood);
+    color: var(--umber);
     transform: translateX(clamp(12px, 1.6vw, 32px));
   }
 

@@ -1,13 +1,13 @@
 .work {
   position: relative;
-  background: var(--night);
+  background: var(--walnut);
   color: var(--sapwood);
   outline: none;
 }
 
 .stage {
   overflow: hidden;
-  background: var(--night);
+  background: var(--walnut);
 }
 
 .track {
