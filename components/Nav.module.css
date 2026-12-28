@@ -1,0 +1,183 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: rgb(10 31 25 / 0.94);
+  color: var(--sapwood);
+  transition:
+    transform 0.9s var(--ease),
+    background 0.5s,
+    color 0.5s;
+}
+
+.header[data-ink="dark"] {
+  color: var(--canopy);
+}
+
+.header[data-clear="true"] {
+  background: transparent;
+}
+
+.header[data-hidden="true"]:not(:focus-within) {
+  transform: translateY(-101%);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 80px;
+  transition: height 0.9s var(--ease);
+}
+
+.header[data-clear="true"] .bar {
+  height: var(--nav-h);
+}
+
+.logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+.logo svg {
+  height: 42px;
+  width: auto;
+}
+
+.panel,
+.links {
+  display: flex;
+  align-items: center;
+}
+
+.panel {
+  gap: 40px;
+}
+
+.links {
+  gap: 36px;
+}
+
+.links a {
+  display: block;
+  padding: 12px 0;
+  text-decoration: none;
+}
+
+/* Label rolls up to an identical one in Catkin. */
+.links a > span {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.links a > span > span,
+.links a > span::after {
+  display: block;
+  transition: transform 0.8s var(--ease);
+}
+
+.links a > span::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 100% 0 auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .links a:hover > span > span,
+  .links a:hover > span::after {
+    transform: translateY(-100%);
+  }
+}
+
+.toggle,
+.services {
+  display: none;
+}
+
+@media (max-width: 859px) {
+  .toggle {
+    position: relative;
+    z-index: 2;
+    display: block;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid currentColor;
+    border-radius: 23px;
+    background: none;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .panel {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    padding: calc(var(--nav-h) + 24px) var(--gutter) 40px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    background: var(--night);
+    visibility: hidden;
+    clip-path: inset(0 50%);
+    transition:
+      clip-path 0.7s var(--door),
+      visibility 0s 0.7s;
+    overflow-y: auto;
+  }
+
+  .header[data-open="true"] .panel {
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path 0.9s var(--door);
+  }
+
+  .links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-block: 28px auto;
+    padding-top: 20px;
+    border-top: 1px solid rgb(243 245 236 / 0.18);
+  }
+
+  .services a {
+    display: block;
+    padding: 11px 0;
+    text-decoration: none;
+  }
+
+  .panel > a {
+    --face: var(--catkin);
+    color: var(--canopy);
+    margin-top: 28px;
+  }
+
+  .links a {
+    padding: 12px 0;
+    font: 300 clamp(42px, 13vw, 64px) / 1.12 var(--font-display);
+    letter-spacing: -0.045em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .panel {
+    transition: none !important;
+  }
+}
+
+/* With scripts off it cannot tuck away, so it stays at the top of the page. */
+@media (scripting: none) {
+  .header {
+    position: absolute;
+  }
+}

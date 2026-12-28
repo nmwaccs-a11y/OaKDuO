@@ -1,0 +1,9 @@
+.frame {
+  position: relative;
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}

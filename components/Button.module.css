@@ -1,0 +1,102 @@
+.button {
+  display: inline-flex;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 17px/1 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: gap 0.7s var(--ease);
+}
+
+.label,
+.tip {
+  display: grid;
+  align-items: center;
+  height: 56px;
+  background: var(--face);
+  transition: background 0.5s;
+}
+
+.label {
+  padding: 0 26px 0 30px;
+  border-radius: 28px 3px 3px 28px;
+}
+
+.tip {
+  width: 54px;
+  border-radius: 3px 28px 28px 3px;
+  overflow: hidden;
+}
+
+.tip svg {
+  grid-area: 1 / 1;
+  width: 21px;
+  height: 21px;
+  margin-left: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.75s var(--ease);
+}
+
+.tip svg:first-child {
+  transform: translateX(-46px);
+}
+
+.button:focus-visible {
+  outline-offset: 5px;
+  border-radius: 30px;
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.catkin {
+  --face: var(--catkin);
+  --ink: var(--canopy);
+}
+
+/* For the nav: takes the colour of whatever it sits on. */
+.glass {
+  --face: color-mix(in srgb, currentColor 14%, transparent);
+  --ink: inherit;
+}
+
+.canopy {
+  --face: var(--canopy);
+  --ink: var(--sapwood);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:hover {
+    gap: 9px;
+  }
+
+  .glass:hover {
+    --face: var(--catkin);
+    color: var(--canopy);
+  }
+
+  .button:hover .tip svg:first-child {
+    transform: none;
+  }
+
+  .button:hover .tip svg:last-child {
+    transform: translateX(46px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button * {
+    transition: none;
+  }
+}

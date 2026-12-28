@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel
+.DS_Store
+studio/out
+studio/v
+studio/oak*
+studio/__pycache__

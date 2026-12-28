@@ -1,0 +1,98 @@
+.work {
+  position: relative;
+  background: var(--night);
+  color: var(--sapwood);
+  outline: none;
+}
+
+.stage {
+  overflow: hidden;
+  background: var(--night);
+}
+
+.track {
+  display: grid;
+  gap: 72px;
+  padding: var(--band) var(--gutter);
+}
+
+.intro {
+  display: grid;
+  gap: 32px;
+  align-content: center;
+}
+
+.intro h2 {
+  font-size: clamp(44px, 7.4vw, 150px);
+  line-height: 1;
+}
+
+.intro p,
+.caption p {
+  color: var(--quiet);
+  max-width: 29em;
+}
+
+.panel {
+  display: grid;
+  align-content: center;
+  gap: 26px;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.shot {
+  height: 100%;
+}
+
+.caption {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 6px 40px;
+  align-items: baseline;
+}
+
+.caption h3 {
+  font-size: clamp(26px, 2.4vw, 42px);
+}
+
+.next {
+  display: grid;
+  gap: 40px;
+  align-content: center;
+  justify-items: start;
+}
+
+.next p {
+  font: 300 clamp(44px, 7.4vw, 150px) / 1 var(--font-display);
+  letter-spacing: -0.055em;
+  max-width: 6em;
+}
+
+.stage[data-pinned] {
+  height: 100vh;
+  height: 100svh;
+}
+
+.stage[data-pinned] .track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  gap: clamp(56px, 9vw, 190px);
+  padding-block: 40px;
+}
+
+.stage[data-pinned] .intro {
+  width: 44vw;
+}
+
+.stage[data-pinned] .panel {
+  width: min(72vw, 116vh);
+}
+
+.stage[data-pinned] .next {
+  width: 58vw;
+}

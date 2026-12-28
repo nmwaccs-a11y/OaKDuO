@@ -1,0 +1,35 @@
+.page {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--sapwood);
+}
+
+.picture {
+  object-fit: cover;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(6 18 14 / 0.92), rgb(6 18 14 / 0.1) 80%);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 26px;
+  justify-items: start;
+  padding-block: calc(var(--nav-h) + 40px) clamp(32px, 6.4vh, 72px);
+}
+
+.copy h1 {
+  max-width: 9em;
+  font-size: clamp(42px, 7.2vw, 140px);
+  line-height: 1;
+}
