@@ -1,0 +1,147 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: var(--canopy);
+  color: var(--sapwood);
+  transition:
+    transform 0.5s var(--ease),
+    background 0.3s;
+}
+
+.header[data-clear="true"] {
+  background: transparent;
+}
+
+.header[data-hidden="true"]:not(:focus-within) {
+  transform: translateY(-101%);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--nav-h);
+}
+
+.logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+.logo svg {
+  height: 44px;
+  width: auto;
+}
+
+.panel,
+.links {
+  display: flex;
+  align-items: center;
+}
+
+.panel {
+  gap: 40px;
+}
+
+.links {
+  gap: 36px;
+}
+
+.links a {
+  display: block;
+  padding: 12px 0;
+  text-decoration: none;
+}
+
+/* Label rolls up to an identical one in Catkin. */
+.links a > span {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.links a > span > span,
+.links a > span::after {
+  display: block;
+  transition: transform 0.45s var(--ease);
+}
+
+.links a > span::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 100% 0 auto;
+  color: var(--catkin);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .links a:hover > span > span,
+  .links a:hover > span::after {
+    transform: translateY(-100%);
+  }
+}
+
+.toggle {
+  display: none;
+}
+
+@media (max-width: 859px) {
+  .toggle {
+    position: relative;
+    z-index: 2;
+    display: block;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1.5px solid currentColor;
+    border-radius: var(--radius);
+    background: none;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .panel {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    padding: calc(var(--nav-h) + 24px) var(--gutter) 40px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    background: var(--canopy);
+    visibility: hidden;
+    clip-path: circle(0 at calc(100% - 60px) 42px);
+    transition:
+      clip-path 0.6s var(--ease),
+      visibility 0s 0.6s;
+    overflow-y: auto;
+  }
+
+  .header[data-open="true"] .panel {
+    visibility: visible;
+    clip-path: circle(150vmax at calc(100% - 60px) 42px);
+    transition: clip-path 0.8s var(--ease);
+  }
+
+  .links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .links a {
+    padding: 18px 0;
+    font: 600 clamp(32px, 9vw, 44px) / 1.15 var(--font-display);
+    letter-spacing: -0.02em;
+    border-bottom: 1px solid var(--canopy-lift);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .panel {
+    transition: none !important;
+  }
+}

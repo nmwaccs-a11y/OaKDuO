@@ -1,0 +1,31 @@
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wipe i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  border-radius: 50%;
+  transform: scale(0);
+}
+
+.wipe i:nth-child(1) {
+  background: var(--acorn);
+}
+
+.wipe i:nth-child(2) {
+  background: var(--catkin);
+}
+
+.wipe i:nth-child(3) {
+  background: var(--canopy);
+}

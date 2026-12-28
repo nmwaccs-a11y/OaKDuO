@@ -1,0 +1,18 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #123429;
+  cursor: pointer;
+}
+
+.scene svg {
+  width: 100%;
+  height: 100%;
+}
+
+.scene:focus-visible {
+  outline-color: var(--canopy);
+}

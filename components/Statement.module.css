@@ -1,0 +1,22 @@
+.statement {
+  --overlap: 0px;
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--overlap));
+  /* must outlast the hero it overlaps */
+  min-height: calc(var(--overlap) * 1.5);
+  padding: var(--band) 0 calc(var(--band) * 1.15);
+  background: linear-gradient(transparent var(--overlap), var(--catkin) var(--overlap));
+  pointer-events: none;
+}
+
+.statement p {
+  pointer-events: auto;
+  max-width: 21em;
+  font: 600 clamp(30px, 4.7vw, 74px) / 1.16 var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.statement p span {
+  will-change: opacity;
+}

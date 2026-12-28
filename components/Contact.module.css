@@ -1,0 +1,126 @@
+.contact {
+  position: relative;
+  padding: var(--band) 0;
+  background: var(--catkin);
+  outline: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 120px);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.heading {
+  font-size: clamp(42px, 6.8vw, 112px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.direct {
+  font-size: 19px;
+}
+
+.form {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  align-content: start;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--canopy);
+  border-radius: var(--radius);
+  background: transparent;
+  transition: background 0.25s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.field input:focus,
+.field textarea:focus {
+  background: #fff;
+  outline: 2px solid var(--canopy);
+  outline-offset: 0;
+}
+
+.field ::placeholder {
+  color: inherit;
+  opacity: 0.72;
+}
+
+.field [aria-invalid] {
+  border-color: var(--error);
+  background: #fff;
+}
+
+.error {
+  color: #8c2114;
+  font-weight: 500;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 24px 20px;
+  width: 100%;
+}
+
+.trap {
+  position: absolute;
+  left: -200vw;
+}
+
+.failed {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: #fff;
+  color: #8c2114;
+}
+
+.sent {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+  outline: none;
+}
+
+.sent svg {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 14px;
+}
+
+.sent h3 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+@media (max-width: 859px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

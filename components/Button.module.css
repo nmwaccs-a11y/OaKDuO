@@ -1,0 +1,72 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  font: 600 17px/1 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.35s var(--ease);
+}
+
+/* The hover fill opens like a leaf, from the left edge. */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  background: var(--fill);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+
+.button:focus-visible {
+  outline-offset: 4px;
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.catkin {
+  background: var(--catkin);
+  color: var(--canopy);
+  --fill: var(--acorn);
+}
+
+.canopy {
+  background: var(--canopy);
+  color: var(--catkin);
+  --fill: var(--leaf);
+}
+
+.outline {
+  border-color: currentColor;
+  --fill: var(--sapwood);
+}
+
+@media (hover: hover) {
+  .button:hover::before {
+    transform: none;
+  }
+
+  .outline:hover {
+    color: var(--canopy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::before {
+    transition: none;
+  }
+}

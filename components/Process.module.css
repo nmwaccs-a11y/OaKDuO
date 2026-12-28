@@ -1,0 +1,93 @@
+.process {
+  position: relative;
+  background: var(--acorn);
+  outline: none;
+}
+
+.stage {
+  background: var(--acorn);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 110px);
+  padding-block: var(--band);
+}
+
+.heading {
+  grid-column: 1 / -1;
+  font-size: clamp(30px, 3.6vw, 52px);
+}
+
+.mark {
+  width: 100%;
+  max-width: min(520px, 56vh);
+  justify-self: center;
+  align-self: center;
+  height: auto;
+}
+
+.steps {
+  display: grid;
+  gap: 48px;
+  align-content: center;
+}
+
+.steps h3 {
+  font-size: clamp(44px, 7.4vw, 120px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  padding-bottom: 0.12em;
+}
+
+.steps p {
+  max-width: 24em;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.45;
+}
+
+.stage[data-pinned] {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stage[data-pinned] .grid {
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-block: clamp(96px, 13vh, 140px) clamp(32px, 6vh, 72px);
+}
+
+.stage[data-pinned] .steps > li {
+  grid-area: 1 / 1;
+  overflow: hidden;
+}
+
+@media (max-width: 859px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .mark {
+    max-width: 300px;
+  }
+
+  .stage[data-pinned] .grid {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding-top: 88px;
+  }
+
+  .stage[data-pinned] .mark {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    max-height: 340px;
+  }
+
+  .stage[data-pinned] .steps {
+    min-height: 220px;
+    align-content: start;
+  }
+}

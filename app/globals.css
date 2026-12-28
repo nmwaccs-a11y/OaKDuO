@@ -1,0 +1,150 @@
+:root {
+  --canopy: #0e2a22;
+  --canopy-lift: #143a2f;
+  --leaf: #1b5a43;
+  --acorn: #e58a4c;
+  --catkin: #d9e85b;
+  --sapwood: #f3f5ec;
+  --bark: #9a4516;
+  --moss: #4f6259;
+  --lichen: #cdd5c8;
+  --error: #b3301f;
+  --font-display: var(--font-sora), "Century Gothic", sans-serif;
+  --font-body: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+  --radius: 6px;
+  --gutter: clamp(20px, 5vw, 80px);
+  --band: clamp(80px, 11vw, 168px);
+  --nav-h: 84px;
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--canopy);
+}
+
+body {
+  margin: 0;
+  background: var(--sapwood);
+  color: var(--canopy);
+  font: 400 17px/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--acorn);
+  color: var(--canopy);
+}
+
+.wrap {
+  width: 100%;
+  max-width: max(1440px, 88vw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  background: var(--catkin);
+  color: var(--canopy);
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Line masks from SplitHeading: room for descenders */
+.line-mask {
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}

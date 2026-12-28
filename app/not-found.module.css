@@ -1,0 +1,36 @@
+.page {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: var(--nav-h) 0 0;
+  background: var(--acorn);
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.page h1 {
+  max-width: 9em;
+  font-size: clamp(40px, 7vw, 104px);
+  line-height: 1;
+}
+
+.page p {
+  font-size: 20px;
+}
+
+.page > svg {
+  position: absolute;
+  right: -12vh;
+  bottom: -22vh;
+  height: 90vh;
+  width: auto;
+  opacity: 0.14;
+}
