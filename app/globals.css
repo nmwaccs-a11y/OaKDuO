@@ -1,18 +1,13 @@
 :root {
-  --night: #0a1f19;
+  /* From the brand guide. Green belongs to the pictures and the ink; the page is sapwood, with acorn for the bold moments. */
   --canopy: #0e2a22;
-  --canopy-lift: #143a2f;
-  --leaf: #1b5a43;
   --acorn: #e58a4c;
-  --catkin: #d9e85b;
+  --catkin: #d9e85b; /* the logo's leaf on dark, and selected text */
   --sapwood: #f3f5ec;
-  --bark: #9a4516;
   --moss: #4f6259;
-  --lichen: #cdd5c8;
-  --plaster: #e7e4d6;
-  --brass: #c9a85a;
-  --quiet: #a9b8ad;
-  --error: #b3301f;
+  --brass: #c9a85a; /* light on the edges of the doors */
+  --wall: #0c241d; /* the lacquered wall in the pictures, for whatever touches one */
+  --error: #6b130a;
   --font-display: var(--font-sora), "Century Gothic", sans-serif;
   --font-body: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
   --radius: 6px;
@@ -31,12 +26,12 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--night);
+  background: var(--sapwood);
 }
 
 body {
   margin: 0;
-  background: var(--night);
+  background: var(--sapwood);
   color: var(--canopy);
   font: 400 18px/1.6 var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -103,7 +98,7 @@ textarea {
 }
 
 ::selection {
-  background: var(--acorn);
+  background: var(--catkin);
   color: var(--canopy);
 }
 
@@ -129,7 +124,7 @@ textarea {
   top: 12px;
   left: 12px;
   padding: 12px 18px;
-  background: var(--catkin);
+  background: var(--acorn);
   color: var(--canopy);
   border-radius: var(--radius);
   transform: translateY(-200%);

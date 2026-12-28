@@ -1,13 +1,12 @@
 .opening {
-  --under: var(--plaster);
+  --under: var(--sapwood);
   --under-ink: var(--canopy);
   position: relative;
   background: var(--under);
 }
 
 .opening[data-light="true"] {
-  --under: var(--night);
-  --under-ink: var(--sapwood);
+  --under: var(--acorn);
 }
 
 .stage {

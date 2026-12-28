@@ -1,6 +1,6 @@
 .material {
   position: relative;
-  background: var(--plaster);
+  background: var(--sapwood);
   color: var(--sapwood);
 }
 
@@ -19,7 +19,7 @@
 }
 
 .frame {
-  background: var(--night);
+  background: var(--wall);
 }
 
 .image {

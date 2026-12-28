@@ -59,8 +59,8 @@
   cursor: progress;
 }
 
-.catkin {
-  --face: var(--catkin);
+.acorn {
+  --face: var(--acorn);
   --ink: var(--canopy);
 }
 
@@ -81,7 +81,7 @@
   }
 
   .glass:hover {
-    --face: var(--catkin);
+    --face: var(--acorn);
     color: var(--canopy);
   }
 

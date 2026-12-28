@@ -45,7 +45,7 @@ export function Footer() {
     <footer ref={root} className={styles.footer}>
       <svg viewBox="-330 -330 325 660" aria-hidden="true" className={styles.rings}>
         {[44, 74, 104, 134, 164, 194, 224, 254, 284, 314].map((r) => (
-          <path key={r} data-foot-ring d={halfRing(r)} fill="none" stroke="#2a5246" strokeWidth="1.2" />
+          <path key={r} data-foot-ring d={halfRing(r)} fill="none" stroke="var(--canopy)" strokeOpacity="0.24" strokeWidth="1.2" />
         ))}
       </svg>
       <div className={`wrap ${styles.top}`}>
@@ -82,7 +82,7 @@ export function Footer() {
       <div className="wrap">
         <svg viewBox={`0 -102 ${WORD_WIDTH} 104`} aria-hidden="true" className={styles.word}>
           {WORD_LETTERS.map((d, i) => (
-            <path key={i} data-letter d={d} fill="var(--sapwood)" />
+            <path key={i} data-letter d={d} fill="var(--canopy)" />
           ))}
         </svg>
         <p className={styles.legal}>

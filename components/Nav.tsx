@@ -60,13 +60,13 @@ export function Nav() {
   const close = () => setOpen(false);
   // Clear over the picture at the top of a page, in ink that reads on that picture.
   const service = getService(pathname.split("/").pop() ?? "");
-  const ink = top && !open && service && TONES[service.tone].light ? "dark" : "light";
+  const ink = open || !top || (service && TONES[service.tone].light) ? "dark" : "light";
 
   return (
     <header className={styles.header} data-hidden={hidden && !open} data-open={open} data-clear={top} data-ink={ink}>
       <nav aria-label="Main" className={`wrap ${styles.bar}`}>
         <Link href="/" className={styles.logo} onClick={close} aria-label="OaKDuO Technologies, home">
-          <Logo full rings={ink === "dark" ? "currentColor" : undefined} leaf={ink === "dark" ? "currentColor" : undefined} />
+          <Logo full rings={open ? "currentColor" : undefined} leaf={ink === "dark" ? "currentColor" : undefined} />
         </Link>
         <div ref={panel} id="menu" className={styles.panel}>
           <ul className={styles.links}>

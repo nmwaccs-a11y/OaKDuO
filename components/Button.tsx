@@ -5,7 +5,7 @@ import { gsap, POINTER, useGSAP } from "@/lib/gsap";
 import { Link } from "./Motion";
 import styles from "./Button.module.css";
 
-type Variant = "catkin" | "canopy" | "glass";
+type Variant = "acorn" | "canopy" | "glass";
 
 /** Pulls gently towards the pointer. Does nothing on touch or with reduced motion. */
 function useMagnet<T extends HTMLElement>() {
@@ -58,7 +58,7 @@ function Face({ children }: { children: React.ReactNode }) {
 /** Two halves either side of a gap, like the logo. The gap opens a little under the pointer. */
 export function ButtonLink({
   href,
-  variant = "catkin",
+  variant = "acorn",
   children,
   onClick,
 }: {
@@ -78,7 +78,7 @@ export function ButtonLink({
 export function SubmitButton({ children, disabled }: { children: React.ReactNode; disabled?: boolean }) {
   const ref = useMagnet<HTMLButtonElement>();
   return (
-    <button ref={ref} type="submit" disabled={disabled} className={`${styles.button} ${styles.catkin}`}>
+    <button ref={ref} type="submit" disabled={disabled} className={`${styles.button} ${styles.canopy}`}>
       <Face>{children}</Face>
     </button>
   );

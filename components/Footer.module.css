@@ -1,8 +1,8 @@
 .footer {
   position: relative;
   overflow: hidden;
-  background: var(--night);
-  color: var(--sapwood);
+  background: var(--acorn);
+  color: var(--canopy);
   padding: var(--band) 0 28px;
 }
 

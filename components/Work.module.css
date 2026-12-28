@@ -1,13 +1,13 @@
 .work {
   position: relative;
-  background: var(--night);
-  color: var(--sapwood);
+  background: var(--sapwood);
+  color: var(--canopy);
   outline: none;
 }
 
 .stage {
   overflow: hidden;
-  background: var(--night);
+  background: var(--sapwood);
 }
 
 .track {
@@ -29,7 +29,7 @@
 
 .intro p,
 .caption p {
-  color: var(--quiet);
+  color: var(--moss);
   max-width: 29em;
 }
 

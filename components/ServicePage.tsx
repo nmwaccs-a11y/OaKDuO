@@ -36,7 +36,7 @@ export function ServiceHero({ service }: { service: Service }) {
       </h1>
       <div className={opening.lower}>
         <p>{service.intro}</p>
-        <ButtonLink href={`/services/${service.slug}#contact`} variant={TONES[service.tone].light ? "canopy" : "catkin"}>
+        <ButtonLink href={`/services/${service.slug}#contact`} variant={TONES[service.tone].light ? "canopy" : "acorn"}>
           Start a project
         </ButtonLink>
       </div>
@@ -46,7 +46,6 @@ export function ServiceHero({ service }: { service: Service }) {
 
 export function ServiceBody({ service }: { service: Service }) {
   const root = useRef<HTMLElement>(null);
-  const dark = !TONES[service.tone].light;
 
   useGSAP(
     () => {
@@ -69,7 +68,7 @@ export function ServiceBody({ service }: { service: Service }) {
   );
 
   return (
-    <section ref={root} className={styles.builds} data-dark={dark}>
+    <section ref={root} className={styles.builds}>
       <div className="wrap">
         <SplitHeading>What we’d build</SplitHeading>
         <ul>
