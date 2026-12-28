@@ -5,7 +5,7 @@ import { halfRing, LEAF, LEAF_SMALL, RINGS, RINGS_SMALL, TECHNOLOGIES, WORD, WOR
 export function Logo({
   full = false,
   rings = "var(--acorn)",
-  leaf = "var(--brass)",
+  leaf = "var(--catkin)",
   word = "currentColor",
   className,
 }: {
@@ -38,7 +38,7 @@ export function SmallMark({ className }: { className?: string }) {
   return (
     <svg viewBox="-84 -84 168 168" aria-hidden="true" className={className}>
       <path d={RINGS_SMALL} fill="var(--acorn)" />
-      <path d={LEAF_SMALL} fill="var(--brass)" />
+      <path d={LEAF_SMALL} fill="var(--catkin)" />
     </svg>
   );
 }

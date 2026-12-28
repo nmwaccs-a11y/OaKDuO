@@ -1,15 +1,13 @@
 :root {
-  /* Green belongs to the pictures. The page itself is walnut, cream and brass. */
-  --walnut: #1d1511;
-  --umber: #2a1d16;
+  /* From the brand guide. Green belongs to the pictures and the ink; the page is sapwood, with acorn for the bold moments. */
+  --canopy: #0e2a22;
   --acorn: #e58a4c;
-  --brass: #dcb768;
-  --sapwood: #f6f1e8;
-  --plaster: #ece5d8;
-  --quiet: #b9ab9c;
-  --quiet-ink: #6a5a4c;
+  --catkin: #d9e85b; /* the logo's leaf on dark, and selected text */
+  --sapwood: #f3f5ec;
+  --moss: #4f6259;
+  --brass: #c9a85a; /* light on the edges of the doors */
   --wall: #0c241d; /* the lacquered wall in the pictures, for whatever touches one */
-  --error: #b3301f;
+  --error: #6b130a;
   --font-display: var(--font-sora), "Century Gothic", sans-serif;
   --font-body: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
   --radius: 6px;
@@ -28,13 +26,13 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--walnut);
+  background: var(--sapwood);
 }
 
 body {
   margin: 0;
-  background: var(--walnut);
-  color: var(--umber);
+  background: var(--sapwood);
+  color: var(--canopy);
   font: 400 18px/1.6 var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -100,8 +98,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--acorn);
-  color: var(--umber);
+  background: var(--catkin);
+  color: var(--canopy);
 }
 
 .wrap {
@@ -126,8 +124,8 @@ textarea {
   top: 12px;
   left: 12px;
   padding: 12px 18px;
-  background: var(--brass);
-  color: var(--umber);
+  background: var(--acorn);
+  color: var(--canopy);
   border-radius: var(--radius);
   transform: translateY(-200%);
 }

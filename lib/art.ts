@@ -45,5 +45,5 @@ export const TONES: Record<Tone, { ground: string; text: string; light: boolean 
   leaf: { ground: "#123c2f", text: "var(--sapwood)", light: false },
   night: { ground: "#0a1f19", text: "var(--sapwood)", light: false },
   bark: { ground: "#46200f", text: "var(--sapwood)", light: false },
-  ivory: { ground: "#dedbcb", text: "var(--umber)", light: true },
+  ivory: { ground: "#dedbcb", text: "var(--canopy)", light: true },
 };

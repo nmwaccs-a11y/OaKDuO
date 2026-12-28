@@ -1,7 +1,7 @@
 .proof {
   padding: var(--band) 0;
-  background: var(--plaster);
-  color: var(--umber);
+  background: var(--sapwood);
+  color: var(--canopy);
 }
 
 .top {
@@ -46,7 +46,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: var(--umber);
+  background: var(--canopy);
   transform-origin: left;
 }
 
