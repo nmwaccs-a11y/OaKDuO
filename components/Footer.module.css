@@ -25,7 +25,7 @@
 }
 
 .line {
-  font: 300 clamp(30px, 3.4vw, 60px) / 1.1 var(--font-display);
+  font: 600 clamp(30px, 3.4vw, 60px) / 1.1 var(--font-display);
   letter-spacing: -0.045em;
   max-width: 9em;
 }

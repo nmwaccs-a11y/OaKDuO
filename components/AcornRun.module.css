@@ -1,0 +1,85 @@
+.game {
+  position: relative;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--lichen);
+  color: var(--canopy);
+}
+
+.game canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pad {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pad:focus-visible {
+  outline-offset: -8px;
+  border-radius: 18px;
+}
+
+.game:not([data-mode="play"]) .pad {
+  display: none;
+}
+
+.score {
+  position: absolute;
+  left: clamp(18px, 2.2vw, 36px);
+  top: clamp(14px, 1.8vw, 30px);
+  font: 600 clamp(24px, 2.6vw, 46px) / 1.1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.ask {
+  position: absolute;
+  left: clamp(18px, 2.2vw, 36px);
+  bottom: clamp(16px, 2vw, 30px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  color: var(--sapwood);
+}
+
+.ask button {
+  min-height: 52px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--acorn);
+  color: var(--canopy);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.4s;
+}
+
+.ask button:hover {
+  background: var(--catkin);
+}
+
+@media (max-width: 859px) {
+  .ask {
+    top: 20px;
+    bottom: auto;
+    color: inherit;
+  }
+
+  .game[data-mode="over"] .ask {
+    top: 58px;
+  }
+}
+
+.ask small {
+  font-size: 15px;
+}

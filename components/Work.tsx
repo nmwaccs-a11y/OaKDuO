@@ -2,32 +2,17 @@
 
 import { useRef } from "react";
 import { DESKTOP, gsap, useGSAP } from "@/lib/gsap";
+import { AcornRun } from "./AcornRun";
 import { ButtonLink } from "./Button";
-import { Picture } from "./Picture";
+import { Identity } from "./Identity";
+import { Ledger } from "./Ledger";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./Work.module.css";
 
-const SIZES = "(min-width: 900px) 74vw, 92vw";
-
 const PIECES = [
-  {
-    title: "Ledger",
-    text: "ERP concept. The day’s orders and the shelf that’s about to run out, on one screen.",
-    src: "/art/studio/ledger.webp",
-    alt: "A brass-edged screen on an oak shelf showing an ERP overview: open orders, value to ship, a list of orders and stock levels with low items marked",
-  },
-  {
-    title: "Worlds with deep roots",
-    text: "Game concept. A small oak hero, out late under a moon with growth rings.",
-    src: "/art/studio/world.webp",
-    alt: "A game scene in carved relief: a smiling acorn stands on dark green hills under a pale moon ringed like a tree",
-  },
-  {
-    title: "OaKDuO",
-    text: "Our own identity: growth rings on one side, an oak leaf on the other, one O between them.",
-    src: "/art/studio/identity.webp",
-    alt: "OaKDuO business cards on a slice of oak: dark green with the mark in brass, ivory with the full logo in green",
-  },
+  { title: "Ledger", text: "ERP concept. Ship an order and watch the shelf, the total and the warning follow.", piece: <Ledger /> },
+  { title: "Worlds with deep roots", text: "Game concept. One acorn, one button, and hills made of tree rings.", piece: <AcornRun /> },
+  { title: "OaKDuO", text: "Our own identity: growth rings on one side, an oak leaf on the other, one O between them.", piece: <Identity /> },
 ];
 
 export function Work() {
@@ -52,17 +37,6 @@ export function Work() {
             scrub: 0.9,
             invalidateOnRefresh: true,
           },
-        });
-        gsap.utils.toArray<HTMLElement>("[data-panel] img").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { xPercent: -3.4 },
-            {
-              xPercent: 3.4,
-              ease: "none",
-              scrollTrigger: { trigger: el.closest("[data-panel]"), containerAnimation: slide, start: "left right", end: "right left", scrub: true },
-            },
-          );
         });
         // Keyboard focus inside the track has to bring its panel into view.
         const el = track.current!;
@@ -91,16 +65,14 @@ export function Work() {
           <div className={styles.intro}>
             <SplitHeading>From the studio</SplitHeading>
             <p>
-              Concepts we designed to show how we think, made with sample data. Client projects will join them here as
-              they launch.
+              Three things of our own, made to be used rather than looked at. Ship the order. Play the game. Client
+              projects will join them here as they launch.
             </p>
           </div>
 
           {PIECES.map((p) => (
             <article key={p.title} data-panel className={styles.panel}>
-              <div className={styles.picture}>
-                <Picture src={p.src} alt={p.alt} sizes={SIZES} drift={false} className={styles.shot} />
-              </div>
+              <div className={styles.piece}>{p.piece}</div>
               <div className={styles.caption}>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
@@ -110,7 +82,7 @@ export function Work() {
 
           <div data-panel className={styles.next}>
             <p>The next one could be yours.</p>
-            <ButtonLink href="/#contact">Start a project</ButtonLink>
+            <ButtonLink href="/#contact" variant="canopy">Start a project</ButtonLink>
           </div>
         </div>
       </div>

@@ -4,19 +4,8 @@
   align-items: flex-end;
   min-height: 100svh;
   overflow: hidden;
-  background: var(--wall);
-  color: var(--sapwood);
-}
-
-.picture {
-  object-fit: cover;
-}
-
-.page::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgb(6 18 14 / 0.92), rgb(6 18 14 / 0.1) 80%);
+  background: var(--sapwood);
+  color: var(--canopy);
 }
 
 .copy {
@@ -29,7 +18,13 @@
 }
 
 .copy h1 {
-  max-width: 9em;
-  font-size: clamp(42px, 7.2vw, 140px);
+  max-width: 9.5em;
+  font-size: clamp(42px, 5.6vw, 130px);
   line-height: 1;
+}
+
+.copy > div {
+  display: grid;
+  gap: 26px;
+  width: fit-content;
 }

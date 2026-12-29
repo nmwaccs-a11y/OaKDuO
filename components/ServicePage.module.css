@@ -1,5 +1,5 @@
 .headline {
-  font-size: clamp(35px, min(4.4vw, 9.4vh), 116px) !important;
+  font-size: clamp(34px, min(4.5vw, 9.6vh), 120px) !important;
 }
 
 .builds {
@@ -64,24 +64,11 @@
   height: 88vh;
   min-height: 460px;
   overflow: hidden;
-  background: var(--ground);
   text-decoration: none;
 }
 
 .next:focus-visible {
   outline-offset: -10px;
-}
-
-.nextPicture {
-  position: absolute !important;
-  inset: 0;
-}
-
-.nextPicture::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, color-mix(in srgb, var(--ground) 92%, transparent), transparent 62%);
 }
 
 .nextCopy {
@@ -93,6 +80,7 @@
 
 .nextCopy small,
 .nextCopy strong {
+  width: fit-content;
   display: block;
 }
 
@@ -102,7 +90,8 @@
 }
 
 .nextCopy strong {
-  font: 300 clamp(46px, 8vw, 168px) / 1 var(--font-display);
+  width: fit-content;
+  font: 600 clamp(38px, 6.1vw, 160px) / 1 var(--font-display);
   letter-spacing: -0.055em;
 }
 

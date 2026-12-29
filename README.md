@@ -27,26 +27,32 @@ See `.env.example` for both settings.
 | --- | --- |
 | Company details | `lib/site.ts` |
 | Service pages: all wording | `lib/services.ts` |
-| Front page scenes, in order | `components/Hero`, `Material`, `Services`, `Process`, `Work`, `Proof`, `Contact` |
-| Studio work (concepts, later client projects) | `PIECES` in `components/Work.tsx`, pictures in `public/art/studio` |
-| The parting-doors scene on every page | `components/Opening.tsx` |
-| Pictures whose light follows the cursor | `components/Relight.tsx`, `lib/art.ts` |
-| Smooth scroll and the doors between pages | `components/Motion.tsx` |
+| Front page scenes, in order | `components/Hero`, `Services`, `Process`, `Work`, `Proof`, `Contact` |
+| Studio work (later client projects) | `PIECES` in `components/Work.tsx` |
+| The working ERP screen, the game | `components/Ledger.tsx`, `components/AcornRun.tsx` and `lib/acorn.ts` |
+| The opening scene on every page | `components/Opening.tsx` |
+| The growth rings | `components/Rings.tsx`, `lib/rings.ts`, colours in `lib/looks.ts` |
+| Smooth scroll and the colour that carries one page into the next | `components/Motion.tsx` |
 | Colours and type | `app/globals.css` |
 | Logo geometry | `lib/mark.ts`, from the brand kit. Do not redraw it |
 | Form delivery | `app/api/contact/route.ts` |
 
-## The pictures
+## The growth rings
 
-The sculptures are 3D renders of the logo and of one shape per service. The scenes are in `studio/`, see its README to render them again.
+There are no pictures on the site. One small WebGL drawing (`lib/rings.ts`) grows rings out of the logo and the service icons: outlines on the left of the seam, solid colour on the right, as in the logo. They bend around the pointer like wood around a knot.
 
-Each folder in `public/art` has a finished picture (`still.webp`) and the same picture lit by one lamp at a time (`l`, `t`, `r` and so on, `f` for the fill). `Relight` adds the lamps back together, brightest near the cursor. `-s` files are for small screens. `public/art/grow` holds the 72 frames of the logo assembling itself.
+- Where a shape sits comes from CSS: `--x`, `--y` and `--size` on the rings.
+- `--slice: 1` ends the rings above the words, for narrow screens.
+- `data-words` marks text the lines should fade behind.
+- Browsers that can't draw them get the stills in `public/rings`.
+
+If the logo or an icon changes, run `node studio/rings/fields.mjs`, then `node studio/rings/stills.mjs`. Both need Playwright with Chromium. The second also makes the share picture.
 
 ## Motion rules
 
-- Everything opens from one place: the gap in the logo. Keep to that before adding a new effect.
+- Everything grows in rings from a middle: pictures, scene changes and page changes. Keep to that before adding a new effect.
 - Every animation sits behind a media query in `lib/gsap.ts`. People who ask for less motion get a complete, still page.
-- Pinned scenes need at least 540px of height, so a phone on its side gets the plain layout.
+- Pinned scenes need at least 540px of height (620px on a phone), so a phone on its side gets the plain layout.
 - Pin an inner element, never the section itself, so React can remove the section cleanly.
 - Without JavaScript, all content is still readable.
 - The numbers in `Proof` are read live from the visitor's own browser. Adding analytics, cookies or outside scripts will change them, so revisit that section if you do.

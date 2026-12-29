@@ -4,9 +4,8 @@
   --acorn: #e58a4c;
   --catkin: #d9e85b; /* the logo's leaf on dark, and selected text */
   --sapwood: #f3f5ec;
+  --lichen: #cdd5c8;
   --moss: #4f6259;
-  --brass: #c9a85a; /* light on the edges of the doors */
-  --wall: #0c241d; /* the lacquered wall in the pictures, for whatever touches one */
   --error: #6b130a;
   --font-display: var(--font-sora), "Century Gothic", sans-serif;
   --font-body: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
@@ -60,7 +59,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.06;
 }
