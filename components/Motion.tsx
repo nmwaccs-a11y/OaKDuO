@@ -5,22 +5,24 @@ import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, type ComponentProps } from "react";
 import { gsap, MOTION, ScrollTrigger } from "@/lib/gsap";
-import { LEAF, RINGS } from "@/lib/mark";
+import { LOOKS } from "@/lib/looks";
+import { getService } from "@/lib/services";
 import styles from "./Motion.module.css";
 
-type Go = (href: string) => void;
+type Go = (href: string, x?: number, y?: number) => void;
 const MotionContext = createContext<Go | null>(null);
 
+/** The page's own ground, so the flood that covers the old page is already the first colour of the new one. */
+const groundOf = (path: string) => LOOKS[getService(path.split("/").pop() ?? "")?.look ?? "sapwood"].ground;
 const samePage = (url: URL) => url.pathname === window.location.pathname;
 
-/** Smooth scrolling, scroll position after navigation, and the doors between pages: they close to form the logo. */
+/** Smooth scrolling, scroll position after navigation, and the rings that carry one page into the next. */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const lenis = useRef<Lenis | null>(null);
-  const doors = useRef<HTMLDivElement>(null);
+  const flood = useRef<HTMLDivElement>(null);
   const covering = useRef(false);
-  const opening = useRef<gsap.core.Timeline | null>(null);
   const target = useRef<string | null>(null);
 
   useEffect(() => {
@@ -64,22 +66,16 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
         target.current = null;
         document.getElementById("main")?.focus({ preventScroll: true });
       }
-      if (!covering.current || !doors.current) return;
-      const [left, right] = doors.current.children;
+      if (!covering.current || !flood.current) return;
       covering.current = false;
-      opening.current = gsap
-        .timeline({
-          delay: 0.12,
-          defaults: { duration: 1.15, ease: "door" },
-          onComplete: () => {
-            opening.current = null;
-            gsap.set(doors.current, { visibility: "hidden" });
-            lenis.current?.start();
-          },
-        })
-        .to(left, { xPercent: -101 }, 0)
-        .to(right, { xPercent: 101 }, 0)
-        .fromTo("#main", { scale: 1.05 }, { scale: 1, duration: 1.5, ease: "rest", clearProps: "transform" }, 0.1);
+      // Same colour underneath, so it only has to step aside.
+      gsap.to(flood.current, {
+        autoAlpha: 0,
+        duration: 0.45,
+        delay: 0.1,
+        ease: "power1.out",
+        onComplete: () => lenis.current?.start(),
+      });
     });
     return () => cancelAnimationFrame(id);
   }, [pathname, scrollToHash]);
@@ -97,7 +93,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   }, [scrollToHash]);
 
   const go = useCallback<Go>(
-    (href) => {
+    (href, x = window.innerWidth / 2, y = window.innerHeight / 2) => {
       const url = new URL(href, window.location.href);
       // Sections that only exist on the front page, linked from somewhere without them.
       if (samePage(url) && url.hash && !document.getElementById(url.hash.slice(1))) url.pathname = "/";
@@ -115,29 +111,35 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       if (covering.current) return;
       target.current = url.hash;
       const push = () => router.push(url.pathname + url.search + url.hash, { scroll: false });
-      if (!window.matchMedia(MOTION).matches || !doors.current) {
+      if (!window.matchMedia(MOTION).matches || !flood.current) {
         push();
         return;
       }
       covering.current = true;
       lenis.current?.stop();
-      doors.current.removeAttribute("data-intro");
-      const [left, right] = doors.current.children;
-      // Asked for another page while still opening: close again from wherever the doors are.
-      if (opening.current) {
-        opening.current.kill();
-        opening.current = null;
-        gsap.set("#main", { clearProps: "transform" });
-      } else {
-        gsap.set(left, { xPercent: -101 });
-        gsap.set(right, { xPercent: 101 });
-      }
-      gsap.set(doors.current, { visibility: "visible" });
-      gsap
-        .timeline({ defaults: { duration: 0.95, ease: "door", overwrite: true }, onComplete: push })
-        .to(left, { xPercent: 0 }, 0)
-        .to(right, { xPercent: 0 }, 0)
-        .to({}, { duration: 0.12 });
+      // Rings from where you pressed, each a brand colour, the last one the ground of the next page.
+      const layers = [...flood.current.children] as HTMLElement[];
+      const ground = groundOf(url.pathname);
+      const colours = ["var(--canopy)", ground === LOOKS.acorn.ground ? "var(--catkin)" : "var(--acorn)", ground];
+      const far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 4;
+      gsap.killTweensOf(flood.current);
+      gsap.set(flood.current, { autoAlpha: 1 });
+      const tl = gsap.timeline({
+        onComplete: () => {
+          // Back to the top while covered, so the next page doesn't open part-way through its first scene.
+          window.scrollTo(0, 0);
+          push();
+        },
+      });
+      layers.forEach((layer, i) => {
+        layer.style.background = colours[i];
+        tl.fromTo(
+          layer,
+          { clipPath: `circle(0px at ${x}px ${y}px)` },
+          { clipPath: `circle(${far}px at ${x}px ${y}px)`, duration: 0.95, ease: "power3.inOut" },
+          i * 0.11,
+        );
+      });
     },
     [router, scrollToHash],
   );
@@ -145,23 +147,16 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   return (
     <MotionContext.Provider value={go}>
       {children}
-      <div ref={doors} className={styles.doors} data-intro="" aria-hidden="true">
-        <div className={styles.left}>
-          <svg viewBox="-84 -84 84 168">
-            <path d={RINGS} fill="var(--acorn)" />
-          </svg>
-        </div>
-        <div className={styles.right}>
-          <svg viewBox="0 -84 84 168">
-            <path d={LEAF} fill="var(--canopy)" />
-          </svg>
-        </div>
+      <div ref={flood} className={styles.flood} aria-hidden="true">
+        <i />
+        <i />
+        <i />
       </div>
     </MotionContext.Provider>
   );
 }
 
-/** next/link with the doors. Modified clicks and new tabs behave as normal. */
+/** next/link with the flood. Modified clicks and new tabs behave as normal. */
 export function Link({ href, onClick, ...rest }: Omit<ComponentProps<typeof NextLink>, "href"> & { href: string }) {
   const go = useContext(MotionContext);
   return (
@@ -173,7 +168,9 @@ export function Link({ href, onClick, ...rest }: Omit<ComponentProps<typeof Next
         if (event.defaultPrevented || !go) return;
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
-        go(href);
+        // A key press has no position; start from the link itself.
+        const r = event.currentTarget.getBoundingClientRect();
+        go(href, event.clientX || r.left + r.width / 2, event.clientY || r.top + r.height / 2);
       }}
       {...rest}
     />

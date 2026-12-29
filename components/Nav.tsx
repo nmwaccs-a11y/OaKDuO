@@ -1,6 +1,6 @@
 "use client";
 
-import { TONES } from "@/lib/art";
+import { inkOn, LOOKS } from "@/lib/looks";
 import { getService, services } from "@/lib/services";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -58,15 +58,17 @@ export function Nav() {
   }, [open]);
 
   const close = () => setOpen(false);
-  // Clear over the picture at the top of a page, in ink that reads on that picture.
+  // Clear over the picture at the top of a page, in ink that reads on its ground.
   const service = getService(pathname.split("/").pop() ?? "");
-  const ink = open || !top || (service && TONES[service.tone].light) ? "dark" : "light";
+  // The orange half of the logo needs something other than orange behind it.
+  const plain = open || (top && service?.look === "acorn");
+  const ink = open || !top || inkOn(LOOKS[service?.look ?? "sapwood"].ground) === "#0e2a22" ? "dark" : "light";
 
   return (
     <header className={styles.header} data-hidden={hidden && !open} data-open={open} data-clear={top} data-ink={ink}>
       <nav aria-label="Main" className={`wrap ${styles.bar}`}>
         <Link href="/" className={styles.logo} onClick={close} aria-label="OaKDuO Technologies, home">
-          <Logo full rings={open ? "currentColor" : undefined} leaf={ink === "dark" ? "currentColor" : undefined} />
+          <Logo full rings={plain ? "currentColor" : undefined} leaf={ink === "dark" ? "currentColor" : undefined} />
         </Link>
         <div ref={panel} id="menu" className={styles.panel}>
           <ul className={styles.links}>

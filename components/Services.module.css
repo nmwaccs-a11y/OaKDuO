@@ -1,135 +1,200 @@
 .services {
-  padding: var(--band) 0;
-  background: var(--sapwood);
-  color: var(--canopy);
+  position: relative;
+  background: var(--ground);
   outline: none;
 }
 
 .intro {
-  margin-bottom: clamp(56px, 9vw, 150px);
+  padding-block: var(--band) clamp(40px, 7vw, 110px);
 }
 
 .intro h2 {
-  max-width: 14em;
-  font-size: clamp(36px, 5.4vw, 104px);
+  max-width: 15em;
+  font-size: clamp(38px, 6.1vw, 124px);
 }
 
-.list {
-  display: grid;
-  gap: 64px;
+.stage {
+  position: relative;
+  overflow: hidden;
+  color: var(--ink, var(--canopy));
 }
 
-.link {
-  display: block;
-  text-decoration: none;
-}
-
-.small {
-  display: block;
-  margin-bottom: 22px;
-}
-
-.smallFrame {
-  aspect-ratio: 5 / 4;
-}
-
-.link h3 {
-  font-size: clamp(34px, 9.6vw, 72px);
-}
-
-.more {
-  display: block;
-  margin-top: 10px;
-  color: var(--moss);
-}
-
-.stand {
+.live,
+.names {
   display: none;
 }
 
-@media (min-width: 900px) {
-  .grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    gap: clamp(32px, 5vw, 110px);
-  }
+/* Plain layout: six bands of colour, each with a still of its rings. */
+.item {
+  position: relative;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--own-ink);
+}
 
-  .list {
-    gap: 0;
-    padding-block: 4vh;
-  }
+.item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 74%;
+  width: 760px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: var(--still) 50% / contain no-repeat;
+}
 
-  .small {
-    display: none;
-  }
+.words {
+  position: relative;
+  padding-block: clamp(72px, 11vw, 170px);
+}
 
+.link {
+  display: grid;
+  justify-items: start;
+  width: fit-content;
+  max-width: 52%;
+  text-decoration: none;
+}
+
+.link h3 {
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.02em;
+  font-size: clamp(42px, min(6.1vw, 13vh), 160px);
+  line-height: 0.98;
+}
+
+.link p {
+  overflow: hidden;
+  max-width: 21em;
+  font-size: clamp(18px, 1.5vw, 27px);
+  line-height: 1.4;
+}
+
+.link [data-line] {
+  display: block;
+}
+
+.more {
+  overflow: hidden;
+  margin-top: clamp(20px, 3.4vh, 36px);
+  font-weight: 500;
+}
+
+.more [data-line] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  border-bottom: 2px solid;
+}
+
+.more svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.6s var(--ease);
+}
+
+.link:hover .more svg {
+  transform: translateX(8px);
+}
+
+/* Live: one screen that every service grows out of in turn. */
+.stage[data-pinned] {
+  height: 100vh;
+  height: 100svh;
+}
+
+.stage[data-pinned] .live {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.stage[data-pinned] .item {
+  position: absolute;
+  inset: 0;
+  background: none;
+  color: inherit;
+  pointer-events: none;
+}
+
+.stage[data-pinned] .item::before {
+  display: none;
+}
+
+.stage[data-pinned] .words {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding-block: 0 clamp(84px, 15vh, 150px);
+}
+
+.stage[data-pinned] .item[data-active] .link {
+  pointer-events: auto;
+}
+
+.stage[data-pinned] .link:focus-visible {
+  outline-offset: 10px;
+}
+
+.stage[data-pinned] .names {
+  position: absolute;
+  left: max(var(--gutter), calc((100vw - max(1440px, 88vw)) / 2 + var(--gutter)));
+  bottom: clamp(20px, 4vh, 40px);
+  display: flex;
+  gap: clamp(14px, 1.6vw, 30px);
+}
+
+.names button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 currentColor;
+  transition: box-shadow 0.5s;
+}
+
+.names button[data-active="true"] {
+  box-shadow: 0 2px 0 0 currentColor;
+}
+
+@media (max-width: 859px) {
   .link {
-    display: grid;
-    align-content: center;
-    min-height: clamp(120px, 21vh, 230px);
-    border-top: 1px solid rgb(14 42 34 / 0.18);
+    max-width: 100%;
   }
 
-  .row:last-child .link {
-    border-bottom: 1px solid rgb(14 42 34 / 0.18);
+  .item::before {
+    top: 0;
+    left: 50%;
+    width: 420px;
+    transform: translate(-50%, 0);
+  }
+
+  .words {
+    padding-block: 440px 64px;
   }
 
   .link h3 {
-    font-size: clamp(40px, 5.3vw, 108px);
-    white-space: nowrap;
-    transition:
-      color 0.8s var(--ease),
-      transform 1.1s var(--ease);
+    font-size: clamp(38px, 11.4vw, 84px);
   }
 
-  .stand {
-    display: block;
+  .stage[data-pinned] .names {
+    display: none;
   }
 
-  .plates {
-    position: sticky;
-    top: 11vh;
-    height: 78vh;
-    overflow: hidden;
+  .stage[data-pinned] .words {
+    padding-bottom: clamp(36px, 8svh, 72px);
   }
+}
 
-  .plate {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
-
-  .plate img {
-    object-fit: cover;
-    object-position: 78% 50%;
-  }
-
-  .services[data-live] .link h3 {
-    color: #7b8a81;
-  }
-
-  .services[data-live] .row[data-active] h3 {
-    color: var(--canopy);
-    transform: translateX(clamp(12px, 1.6vw, 32px));
-  }
-
-  .services[data-live] .more {
-    display: grid;
-    grid-template-rows: 0fr;
-    margin: 0;
-    opacity: 0;
-    transform: translateX(clamp(12px, 1.6vw, 32px));
-    transition:
-      grid-template-rows 1s var(--ease),
-      opacity 0.6s;
-  }
-
-  .services[data-live] .more > span {
-    overflow: hidden;
-  }
-
-  .services[data-live] .row[data-active] .more {
-    grid-template-rows: 1fr;
-    opacity: 1;
+@media (min-width: 860px) and (max-width: 1099px) {
+  .names button {
+    font-size: 14px;
   }
 }

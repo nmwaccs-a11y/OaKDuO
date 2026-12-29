@@ -1,71 +1,14 @@
-/* Two doors that meet at the logo's gap. Closed, they are the logo. */
-.doors {
+/* Rings of colour that carry one page into the next. */
+.flood {
   position: fixed;
   inset: 0;
   z-index: 90;
   visibility: hidden;
-  overflow: hidden;
   pointer-events: none;
 }
 
-.left,
-.right {
+.flood i {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.05%;
-  display: flex;
-  align-items: center;
-  background: var(--sapwood);
-}
-
-.left {
-  left: 0;
-  justify-content: flex-end;
-}
-
-.right {
-  right: 0;
-}
-
-.doors svg {
-  flex: none;
-  height: clamp(96px, 19vh, 190px);
-  width: auto;
-}
-
-/* First visit: the doors are already closed, and open on their own. */
-@media (prefers-reduced-motion: no-preference) {
-  .doors[data-intro] {
-    animation: gone 0s 1.75s both;
-  }
-
-  .doors[data-intro] .left {
-    animation: part-left 1.2s 0.5s var(--door) both;
-  }
-
-  .doors[data-intro] .right {
-    animation: part-right 1.2s 0.5s var(--door) both;
-  }
-}
-
-@keyframes gone {
-  from {
-    visibility: visible;
-  }
-  to {
-    visibility: hidden;
-  }
-}
-
-@keyframes part-left {
-  to {
-    transform: translateX(-101%);
-  }
-}
-
-@keyframes part-right {
-  to {
-    transform: translateX(101%);
-  }
+  inset: 0;
+  clip-path: circle(0);
 }

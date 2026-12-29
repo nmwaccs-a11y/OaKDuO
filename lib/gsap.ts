@@ -15,9 +15,9 @@ CustomEase.create("rest", "0.16,1,0.3,1");
 
 /** Every animation lives behind one of these, so "reduce motion" gets a still page. */
 export const MOTION = "(prefers-reduced-motion: no-preference)";
-/** Pinned scenes need height; a phone on its side gets the plain layout. */
-export const TALL = `(min-height: 540px) and ${MOTION}`;
-export const DESKTOP = `(min-width: 900px) and ${TALL}`;
+/** Pinned scenes need height, and more of it on a phone, where words and picture share a column. */
+export const TALL = `(min-width: 860px) and (min-height: 540px) and ${MOTION}, (min-height: 620px) and ${MOTION}`;
+export const DESKTOP = `(min-width: 900px) and (min-height: 540px) and ${MOTION}`;
 export const POINTER = `(hover: hover) and (pointer: fine) and ${MOTION}`;
 
 export { gsap, ScrollTrigger, SplitText, DrawSVGPlugin, useGSAP };

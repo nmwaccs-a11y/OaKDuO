@@ -1,0 +1,60 @@
+.table {
+  position: relative;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rings {
+  --x: 50% !important;
+  --y: 50% !important;
+  --size: 18% !important;
+  --slice: 0 !important;
+}
+
+.cards {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.cards > div {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: 38%;
+  aspect-ratio: 85 / 55;
+  border-radius: 10px;
+  transition: transform 1s var(--ease);
+}
+
+.dark {
+  background: var(--canopy);
+  transform: translate(-42%, -32%) rotate(-7deg);
+}
+
+.dark svg {
+  width: 32%;
+}
+
+.light {
+  background: var(--sapwood);
+  transform: translate(42%, 32%) rotate(5deg);
+}
+
+.light svg {
+  width: 66%;
+  height: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .table:hover .dark {
+    transform: translate(-60%, -46%) rotate(-3deg);
+  }
+
+  .table:hover .light {
+    transform: translate(60%, 46%) rotate(2deg);
+  }
+}

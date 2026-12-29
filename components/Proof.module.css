@@ -52,7 +52,7 @@
 
 .value {
   overflow: hidden;
-  font: 200 clamp(84px, 14vw, 270px) / 1 var(--font-display);
+  font: 600 clamp(84px, 14vw, 270px) / 1 var(--font-display);
   letter-spacing: -0.075em;
   font-variant-numeric: lining-nums;
 }

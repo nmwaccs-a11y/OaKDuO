@@ -1,13 +1,13 @@
 .work {
   position: relative;
-  background: var(--sapwood);
+  background: var(--acorn);
   color: var(--canopy);
   outline: none;
 }
 
 .stage {
   overflow: hidden;
-  background: var(--sapwood);
+  background: var(--acorn);
 }
 
 .track {
@@ -29,7 +29,6 @@
 
 .intro p,
 .caption p {
-  color: var(--moss);
   max-width: 29em;
 }
 
@@ -39,13 +38,8 @@
   gap: 26px;
 }
 
-.picture {
+.piece {
   position: relative;
-  aspect-ratio: 16 / 10;
-}
-
-.shot {
-  height: 100%;
 }
 
 .caption {
@@ -67,7 +61,7 @@
 }
 
 .next p {
-  font: 300 clamp(44px, 7.4vw, 150px) / 1 var(--font-display);
+  font: 600 clamp(44px, 7.4vw, 150px) / 1 var(--font-display);
   letter-spacing: -0.055em;
   max-width: 6em;
 }
@@ -90,9 +84,24 @@
 }
 
 .stage[data-pinned] .panel {
-  width: min(72vw, 116vh);
+  width: min(74vw, 124vh);
+}
+
+.stage[data-pinned] .piece {
+  height: min(68vh, 44vw);
+  min-height: 440px;
+}
+
+.panel:not(:first-of-type) .piece {
+  min-height: 420px;
 }
 
 .stage[data-pinned] .next {
   width: 58vw;
+}
+
+@media (max-width: 859px) {
+  .track > .panel:nth-of-type(n + 2) .piece {
+    height: 440px;
+  }
 }

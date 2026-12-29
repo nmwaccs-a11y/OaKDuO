@@ -1,89 +1,54 @@
 "use client";
 
-import { useCallback, useRef } from "react";
-import type { ArtName } from "@/lib/art";
+import { useRef } from "react";
 import { gsap, SplitText, TALL, useGSAP } from "@/lib/gsap";
-import { Relight } from "./Relight";
+import { inkOn, LOOKS, type LookName } from "@/lib/looks";
+import type { Shape } from "@/lib/rings";
+import { Rings, type RingsHandle } from "./Rings";
 import styles from "./Opening.module.css";
 
 /**
- * A page's first two scenes. The sculpture fills the screen; scrolling parts it at the gap
- * between its halves, like doors, and what is behind comes forward. Text marked [data-fill]
- * in the second scene darkens word by word.
+ * A page's first two scenes. Rings grow out of a shape; on scroll the shape itself keeps growing until
+ * its colour is the whole screen, and the second scene is written on it, darkening word by word.
  */
 export function Opening({
-  name,
+  shape,
+  look,
   alt,
-  tone,
   under,
   children,
 }: {
-  name: ArtName;
+  shape: Shape;
+  look: LookName;
   alt: string;
-  /** Colours of the first scene; `light` pictures carry dark text. */
-  tone: { ground: string; text: string; light: boolean };
   under: React.ReactNode;
   children: React.ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const over = useRef<HTMLDivElement>(null);
-  const split = useRef(0);
-  const seam = useRef(0);
-  const onSeam = useCallback((x: number) => {
-    seam.current = x;
-  }, []);
+  const rings = useRef<RingsHandle>(null);
+  const { ground, core } = LOOKS[look];
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(TALL, () => {
-        const el = over.current!;
         stage.current!.dataset.pinned = "true";
-        const edges = gsap.utils.toArray<HTMLElement>("[data-edge]");
         const words = SplitText.create("[data-fill]", { type: "words", tag: "span", aria: "none" }).words;
-        const door = { open: 0 };
-
-        // Both halves slide away from the gap in the logo.
-        const part = () => {
-          const width = el.clientWidth;
-          const seamX = seam.current;
-          const gap = door.open * Math.max(seamX, width - seamX) * 1.02;
-          split.current = gap;
-          const l = (seamX - gap).toFixed(1);
-          const r = (seamX + gap).toFixed(1);
-          el.style.clipPath = gap
-            ? `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${l}px 0, ${l}px 100%, ${r}px 100%, ${r}px 0, ${l}px 0)`
-            : "";
-          el.style.visibility = door.open >= 1 ? "hidden" : "";
-          const moving = gap && door.open < 1 ? 1 : 0;
-          gsap.set(edges[0], { x: Number(l), autoAlpha: moving });
-          gsap.set(edges[1], { x: Number(r), autoAlpha: moving });
-        };
-
         gsap
           .timeline({
             defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: root.current,
-              pin: stage.current,
-              start: "top top",
-              end: "+=280%",
-              scrub: 0.8,
-              onRefresh: part,
-            },
+            scrollTrigger: { trigger: root.current, pin: stage.current, start: "top top", end: "+=240%", scrub: 0.7 },
           })
-          .to("[data-copy]", { y: -70, autoAlpha: 0, duration: 0.4, ease: "power1.in" }, 0.02)
-          .to(door, { open: 1, duration: 1.25, ease: "power2.inOut", onUpdate: part }, 0.14)
-          .fromTo("[data-under]", { scale: 1.09 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0.3)
-          .fromTo(words, { opacity: 0.14 }, { opacity: 1, stagger: { amount: 1.5 }, duration: 0.2 }, 0.95)
-          .to({}, { duration: 0.35 });
-
+          .to("[data-copy]", { yPercent: -14, autoAlpha: 0, duration: 0.34, ease: "power1.in" }, 0.02)
+          .fromTo(rings.current, { flood: 0 }, { flood: 1, duration: 1.05, ease: "power2.in" }, 0.06)
+          .fromTo("[data-under]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, 0.98)
+          .fromTo("[data-under]", { y: 90 }, { y: 0, duration: 0.7, ease: "power2.out" }, 0.98)
+          .fromTo(words, { opacity: 0.16 }, { opacity: 1, stagger: { amount: 1.2 }, duration: 0.18 }, 1.1)
+          .to({}, { duration: 0.3 });
         return () => {
           delete stage.current?.dataset.pinned;
-          el.style.clipPath = "";
-          el.style.visibility = "";
-          split.current = 0;
+          if (rings.current) rings.current.flood = 0;
         };
       });
     },
@@ -91,17 +56,14 @@ export function Opening({
   );
 
   return (
-    <section ref={root} className={styles.opening} data-light={tone.light}>
+    <section
+      ref={root}
+      className={styles.opening}
+      style={{ "--ground": ground, "--ink": inkOn(ground), "--core": core, "--core-ink": inkOn(core) } as React.CSSProperties}
+    >
       <div ref={stage} className={styles.stage}>
-        <div
-          ref={over}
-          className={styles.over}
-          style={{ "--ground": tone.ground, color: tone.text } as React.CSSProperties}
-        >
-          <div className={styles.art}>
-            <Relight name={name} alt={alt} priority split={split} onSeam={onSeam} />
-          </div>
-          <div className={styles.scrim} />
+        <div className={styles.over}>
+          <Rings shape={shape} look={look} alt={alt} words="[data-words]" handle={rings} />
           <div className={`wrap ${styles.content}`}>
             <div className={styles.copy} data-copy>
               {children}
@@ -113,8 +75,6 @@ export function Opening({
             {under}
           </div>
         </div>
-        <i data-edge className={styles.edge} aria-hidden="true" />
-        <i data-edge className={styles.edge} aria-hidden="true" />
       </div>
     </section>
   );

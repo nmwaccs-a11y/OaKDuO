@@ -52,12 +52,27 @@
   align-items: center;
 }
 
-.panel {
-  gap: 40px;
+/* The menu sits on its own piece of ground, so it reads over any ring. */
+@media (min-width: 860px) {
+  .panel {
+    gap: 30px;
+    padding: 5px 5px 5px 30px;
+    border-radius: 34px;
+    background: var(--sapwood);
+    color: var(--canopy);
+  }
+
+  .panel > a {
+    --face: var(--acorn);
+  }
+
+  .panel > a:hover {
+    --face: var(--catkin);
+  }
 }
 
 .links {
-  gap: 36px;
+  gap: 30px;
 }
 
 .links a {
@@ -163,8 +178,16 @@
 
   .links a {
     padding: 12px 0;
-    font: 300 clamp(42px, 13vw, 64px) / 1.12 var(--font-display);
+    font: 600 clamp(42px, 13vw, 64px) / 1.12 var(--font-display);
     letter-spacing: -0.045em;
+  }
+}
+
+/* A phone on its side: the rings run behind the button. */
+@media (max-width: 859px) and (orientation: landscape) {
+  .header:not([data-open="true"]) .toggle {
+    background: var(--sapwood);
+    color: var(--canopy);
   }
 }
 

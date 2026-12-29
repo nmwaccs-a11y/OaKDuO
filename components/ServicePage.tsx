@@ -1,23 +1,23 @@
 "use client";
 
 import { useRef } from "react";
-import { TONES } from "@/lib/art";
 import { gsap, MOTION, TALL, useGSAP } from "@/lib/gsap";
+import { inkOn, LOOKS } from "@/lib/looks";
 import type { Service } from "@/lib/services";
 import { ButtonLink } from "./Button";
 import { Link } from "./Motion";
 import { Opening, RisingLines } from "./Opening";
 import opening from "./Opening.module.css";
-import { Picture } from "./Picture";
+import { Rings } from "./Rings";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./ServicePage.module.css";
 
 export function ServiceHero({ service }: { service: Service }) {
   return (
     <Opening
-      name={service.art}
+      shape={service.shape}
+      look={service.look}
       alt={service.alt}
-      tone={TONES[service.tone]}
       under={
         <div className={opening.signs}>
           <h2>Sounds familiar?</h2>
@@ -31,12 +31,15 @@ export function ServiceHero({ service }: { service: Service }) {
         </div>
       }
     >
-      <h1 className={styles.headline}>
+      <h1 className={styles.headline} data-words>
         <RisingLines lines={service.headline} />
       </h1>
-      <div className={opening.lower}>
+      <div className={opening.lower} data-words>
         <p>{service.intro}</p>
-        <ButtonLink href={`/services/${service.slug}#contact`} variant={TONES[service.tone].light ? "canopy" : "acorn"}>
+        <ButtonLink
+          href={`/services/${service.slug}#contact`}
+          variant={service.look === "acorn" || service.look === "catkin" ? "canopy" : "acorn"}
+        >
           Start a project
         </ButtonLink>
       </div>
@@ -92,10 +95,10 @@ export function ServiceBody({ service }: { service: Service }) {
   );
 }
 
-/** The next service, waiting behind the seam. */
+/** The next service, already growing. Opening it floods the screen with its colour. */
 export function NextService({ service }: { service: Service }) {
   const root = useRef<HTMLAnchorElement>(null);
-  const tone = TONES[service.tone];
+  const { ground } = LOOKS[service.look];
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -113,11 +116,16 @@ export function NextService({ service }: { service: Service }) {
     { scope: root },
   );
   return (
-    <Link ref={root} href={`/services/${service.slug}`} className={styles.next} style={{ "--ground": tone.ground, color: tone.text } as React.CSSProperties}>
-      <Picture src={`/art/${service.art}/still.webp`} alt="" sizes="(max-width: 859px) 200vw, 100vw" focus="78%" className={styles.nextPicture} />
+    <Link
+      ref={root}
+      href={`/services/${service.slug}`}
+      className={styles.next}
+      style={{ background: ground, color: inkOn(ground) }}
+    >
+      <Rings shape={service.shape} look={service.look} words="[data-words]" />
       <span className={`wrap ${styles.nextCopy}`} data-next-copy>
         <small>Next service</small>
-        <strong>{service.title}</strong>
+        <strong data-words>{service.title}</strong>
       </span>
     </Link>
   );

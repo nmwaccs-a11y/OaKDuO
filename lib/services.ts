@@ -1,17 +1,16 @@
-import type { ArtName } from "./art";
-
-export type Tone = "canopy" | "leaf" | "night" | "bark" | "ivory";
+import type { LookName } from "./looks";
+import type { Shape } from "./rings";
 
 export type Service = {
   slug: string;
-  /** The sculpture for this service, in lib/art.ts. */
-  art: ArtName;
-  tone: Tone;
+  /** What its rings grow out of, and in which colours. */
+  shape: Shape;
+  look: LookName;
   title: string;
   line: string;
   /** One entry per line on screen; joined with spaces everywhere else. */
   headline: string[];
-  /** Describes the sculpture for people who can’t see it. */
+  /** Describes the picture for people who can’t see it. */
   alt: string;
   intro: string;
   signs: string[];
@@ -22,12 +21,12 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "custom-software",
-    art: "software",
-    tone: "canopy",
+    shape: "software",
+    look: "acorn",
     title: "Custom software",
     line: "Tools shaped around how one business works: yours.",
     headline: ["Software shaped", "around one business:", "yours"],
-    alt: "Two facing chevrons, like a pair of code brackets: the left one oak, the right one brass",
+    alt: "Growth rings around a pair of code brackets: fine lines on the left, solid colour on the right",
     intro:
       "Off-the-shelf tools ask you to work their way. We watch how the work really happens, then build the tool that fits it.",
     signs: [
@@ -44,12 +43,12 @@ export const services: Service[] = [
   },
   {
     slug: "erp",
-    art: "erp",
-    tone: "leaf",
+    shape: "erp",
+    look: "sapwood",
     title: "ERP systems",
     line: "Stock, orders, accounts and people in one place.",
     headline: ["Stock, orders,", "accounts and people", "in one place"],
-    alt: "Three stacked layers split down the middle: oak outlines on the left, solid brass on the right",
+    alt: "Growth rings around three stacked layers: fine lines on the left, solid colour on the right",
     intro:
       "An ERP should match the building it runs in. We put it in one part at a time, so work carries on while it grows.",
     signs: [
@@ -66,12 +65,12 @@ export const services: Service[] = [
   },
   {
     slug: "websites",
-    art: "websites",
-    tone: "ivory",
+    shape: "websites",
+    look: "catkin",
     title: "Websites",
     line: "Quick to load, clear to read, easy to change yourself.",
     headline: ["Websites that load", "quickly and say", "it clearly"],
-    alt: "A browser window split down the middle: an oak frame on the left, a brass page on the right, on an ivory wall",
+    alt: "Growth rings around a browser window: fine lines on the left, solid colour on the right",
     intro:
       "Your website is often the first conversation someone has with you. We make it a good one, on any phone and any connection.",
     signs: [
@@ -88,12 +87,12 @@ export const services: Service[] = [
   },
   {
     slug: "mobile-apps",
-    art: "mobile",
-    tone: "night",
+    shape: "mobile",
+    look: "lichen",
     title: "Mobile apps",
     line: "For the people who do their work standing up.",
     headline: ["Apps for people", "who work", "standing up"],
-    alt: "A phone split down the middle: an oak outline on the left, solid brass on the right",
+    alt: "Growth rings around a phone: fine lines on the left, solid colour on the right",
     intro:
       "Warehouses, vans and shop floors don’t have desks. We build apps that work with one hand, in bad light, on a weak signal.",
     signs: [
@@ -110,12 +109,12 @@ export const services: Service[] = [
   },
   {
     slug: "games",
-    art: "games",
-    tone: "bark",
+    shape: "games",
+    look: "canopy",
     title: "Games",
     line: "Worlds with deep roots.",
     headline: ["Worlds with", "deep roots"],
-    alt: "A game controller split down the middle: oak on the left, brass on the right, on a deep brown wall",
+    alt: "Growth rings around a game controller: fine lines on the left, solid colour on the right",
     intro:
       "Games are the hardest software to fake: people stay because it feels good, or they leave. We build them with that in mind from the first prototype.",
     signs: [
@@ -132,12 +131,12 @@ export const services: Service[] = [
   },
   {
     slug: "problem-solving",
-    art: "solve",
-    tone: "ivory",
+    shape: "solve",
+    look: "sapwood",
     title: "Problem solving",
     line: "Not sure what you need? Start here.",
     headline: ["Not sure what", "you need?", "Start here"],
-    alt: "A light bulb split down the middle: an oak outline on the left, solid brass on the right, on an ivory wall",
+    alt: "Growth rings around a light bulb: fine lines on the left, solid colour on the right",
     intro:
       "You don’t have to arrive with a specification. Bring the problem in your own words and we’ll work out whether software is the answer.",
     signs: [

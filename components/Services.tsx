@@ -1,75 +1,103 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
-import { DESKTOP, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, TALL, useGSAP } from "@/lib/gsap";
+import { inkOn, LOOKS } from "@/lib/looks";
 import { services } from "@/lib/services";
 import { Link } from "./Motion";
-import { Picture } from "./Picture";
+import { Rings, type RingsHandle } from "./Rings";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./Services.module.css";
 
+const COUNT = services.length;
+/** Each service holds still for this share of its scroll, then the next one grows out of it. */
+const HOLD = 0.38;
+
 export function Services() {
   const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const rings = useRef<RingsHandle>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      // One tall picture beside the list. Whichever row is in the middle, or under the pointer, opens in it.
-      mm.add(DESKTOP, () => {
-        const rows = gsap.utils.toArray<HTMLElement>("[data-row]");
-        const plates = gsap.utils.toArray<HTMLElement>("[data-plate]");
-        let current = 0;
-        let top = 1;
-        let hovering = false;
-        rows[0].dataset.active = "true";
-        root.current!.dataset.live = "true";
-        gsap.set(plates[0], { zIndex: top });
+      mm.add(TALL, () => {
+        const el = stage.current!;
+        el.dataset.pinned = "true";
+        rings.current?.measure();
+        const items = gsap.utils.toArray<HTMLElement>("[data-service]");
+        const names = gsap.utils.toArray<HTMLElement>("[data-name]");
+        const grow = gsap.parseEase("power2.inOut");
+        let shown = -1;
 
         const show = (index: number) => {
-          if (index === current) return;
-          delete rows[current].dataset.active;
-          rows[index].dataset.active = "true";
-          current = index;
-          const plate = plates[index];
-          gsap.set(plate, { zIndex: ++top });
+          if (index === shown) return;
+          const down = index > shown;
+          const before = items[shown];
+          const next = items[index];
+          if (before) {
+            delete before.dataset.active;
+            gsap.to(before.querySelectorAll("[data-line]"), { yPercent: down ? -112 : 112, duration: 0.45, ease: "power3.in", overwrite: true });
+          }
+          next.dataset.active = "true";
           gsap.fromTo(
-            plate,
-            { clipPath: "inset(0% 50% 0% 50%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.05, ease: "door", overwrite: true },
+            next.querySelectorAll("[data-line]"),
+            { yPercent: down ? 112 : -112 },
+            { yPercent: 0, duration: shown < 0 ? 0 : 1, delay: shown < 0 ? 0 : 0.32, ease: "rest", stagger: 0.07, overwrite: true },
           );
-          gsap.fromTo(plate.querySelector("img"), { scale: 1.25 }, { scale: 1.02, duration: 1.7, ease: "rest", overwrite: true });
+          names.forEach((n, i) => (n.dataset.active = String(i === index)));
+          shown = index;
+          // The ink changes with the ground it is written on.
+          el.style.setProperty("--ink", inkOn(LOOKS[services[index].look].ground));
         };
-        rows.forEach((row, i) =>
-          ScrollTrigger.create({
-            trigger: row,
-            start: "top 54%",
-            end: "bottom 54%",
-            onToggle: (self) => {
-              if (self.isActive && !hovering) show(i);
-            },
-          }),
-        );
-        const list = rows[0].parentElement!;
-        const over = (e: Event) => {
-          const row = (e.target as Element).closest<HTMLElement>("a")?.closest<HTMLElement>("[data-row]");
-          hovering = !!row;
-          if (row) show(rows.indexOf(row));
+
+        const reel = { at: 0 };
+        const paint = () => {
+          const i = Math.min(COUNT - 1, Math.floor(reel.at));
+          const part = reel.at - i;
+          const turn = i === COUNT - 1 ? 0 : grow(gsap.utils.clamp(0, 1, (part - HOLD) / (1 - HOLD)));
+          const next = Math.min(COUNT - 1, i + 1);
+          const r = rings.current;
+          if (r) {
+            r.from = services[i].shape;
+            r.a = LOOKS[services[i].look];
+            r.to = services[next].shape;
+            r.b = LOOKS[services[next].look];
+            r.turn = turn;
+          }
+          show(turn > 0.42 ? next : i);
         };
-        const leave = () => {
-          hovering = false;
+        const scene = gsap.to(reel, {
+          at: COUNT - 1 + HOLD,
+          ease: "none",
+          onUpdate: paint,
+          scrollTrigger: { trigger: el, pin: true, start: "top top", end: `+=${COUNT * 85}%`, scrub: 0.6 },
+        });
+        gsap.set(items.flatMap((item) => [...item.querySelectorAll("[data-line]")]), { yPercent: 112 });
+        paint();
+
+        // Tabbing to a service, or choosing its name, brings it on screen.
+        const bring = (index: number) => {
+          const st = scene.scrollTrigger!;
+          const to = (index + HOLD * 0.4) / (COUNT - 1 + HOLD);
+          window.scrollTo(0, st.start + to * (st.end - st.start));
         };
-        list.addEventListener("pointerover", over);
-        list.addEventListener("focusin", over);
-        list.addEventListener("pointerleave", leave);
-        window.addEventListener("wheel", leave, { passive: true });
+        const focus = (e: FocusEvent) => {
+          const link = e.target as HTMLElement;
+          const index = items.findIndex((item) => item.contains(link));
+          if (index >= 0 && index !== shown && link.matches(":focus-visible")) bring(index);
+        };
+        const press = (e: Event) => {
+          const index = names.indexOf(e.currentTarget as HTMLElement);
+          if (index >= 0) bring(index);
+        };
+        el.addEventListener("focusin", focus);
+        names.forEach((n) => n.addEventListener("click", press));
         return () => {
-          list.removeEventListener("pointerover", over);
-          list.removeEventListener("focusin", over);
-          list.removeEventListener("pointerleave", leave);
-          window.removeEventListener("wheel", leave);
-          delete root.current?.dataset.live;
-          rows.forEach((row) => delete row.dataset.active);
+          el.removeEventListener("focusin", focus);
+          names.forEach((n) => n.removeEventListener("click", press));
+          items.forEach((item) => delete item.dataset.active);
+          delete el.dataset.pinned;
         };
       });
     },
@@ -77,34 +105,55 @@ export function Services() {
   );
 
   return (
-    <section ref={root} id="services" tabIndex={-1} className={styles.services}>
+    <section
+      ref={root}
+      id="services"
+      tabIndex={-1}
+      className={styles.services}
+      style={{ "--ground": LOOKS[services[0].look].ground } as React.CSSProperties}
+    >
       <div className={`wrap ${styles.intro}`}>
-        <SplitHeading>If it runs on a screen and solves a problem, we make it</SplitHeading>
+        <SplitHeading>If it runs on a screen and solves a problem, <span style={{ whiteSpace: "nowrap" }}>we make it</span></SplitHeading>
       </div>
-      <div className={`wrap ${styles.grid}`}>
+      <div ref={stage} className={styles.stage}>
+        <div className={styles.live}>
+          <Rings shape={services[0].shape} look={services[0].look} words="[data-words]" handle={rings} />
+        </div>
         <ul className={styles.list}>
           {services.map((s) => (
-            <li key={s.slug} data-row className={styles.row}>
-              <Link href={`/services/${s.slug}`} className={styles.link}>
-                <span className={styles.small}>
-                  <Picture src={`/art/${s.art}/still.webp`} alt="" sizes="92vw" focus="92%" className={styles.smallFrame} />
-                </span>
-                <h3>{s.title}</h3>
-                <span className={styles.more}>
-                  <span>{s.line}</span>
-                </span>
-              </Link>
+            <li
+              key={s.slug}
+              data-service
+              className={styles.item}
+              style={{ "--ground": LOOKS[s.look].ground, "--own-ink": inkOn(LOOKS[s.look].ground), "--still": `url(/rings/${s.shape}-${s.look}.webp)` } as React.CSSProperties}
+            >
+              <div className={`wrap ${styles.words}`}>
+                <Link href={`/services/${s.slug}`} className={styles.link} data-words>
+                  <h3>
+                    <span data-line>{s.title}</span>
+                  </h3>
+                  <p>
+                    <span data-line>{s.line}</span>
+                  </p>
+                  <span className={styles.more}>
+                    <span data-line>
+                      See how <span className="srOnly">we approach {s.title.toLowerCase()}</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 12h16M13 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </span>
+                </Link>
+              </div>
             </li>
           ))}
         </ul>
-        <div className={styles.stand} aria-hidden="true">
-          <div className={styles.plates}>
-            {services.map((s) => (
-              <div key={s.slug} data-plate className={styles.plate}>
-                <Image src={`/art/${s.art}/still.webp`} alt="" fill sizes="(max-width: 899px) 1px, 76vw" quality={82} />
-              </div>
-            ))}
-          </div>
+        <div className={styles.names} aria-hidden="true">
+          {services.map((s) => (
+            <button key={s.slug} type="button" tabIndex={-1} data-name>
+              {s.title}
+            </button>
+          ))}
         </div>
       </div>
     </section>
