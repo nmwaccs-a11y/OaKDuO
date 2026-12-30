@@ -43,8 +43,6 @@ export type RingState = {
   tapY: number;
   tapRun: number;
   tap: number;
-  /** Scroll speed, -1 to 1. The outer rings are heavier, so they trail behind. */
-  lean: number;
   /** Gap at the seam in CSS pixels. */
   gap: number;
   time: number;
@@ -97,7 +95,7 @@ precision highp float;
 precision highp sampler2DArray;
 uniform sampler2DArray fields;
 uniform vec2 centre, knotAt, tapAt;
-uniform float height, size, dpr, reach, flood, knot, gap, time, turn, reachFar, tapRun, tap, lean;
+uniform float height, size, dpr, reach, flood, knot, gap, time, turn, reachFar, tapRun, tap;
 uniform vec2 layer;
 uniform vec3 floodColor;
 uniform vec4 quiet; // left, top, right, bottom of the words
@@ -149,7 +147,6 @@ void main(){
   d += g * .075 * smoothstep(.02, 1.4, d);
   // The shape itself never moves: whatever passes through starts beyond its edge.
   float free = smoothstep(.02, .7, d);
-  d -= lean * p.y * .2 * free;
   float w = (length(frag - tapAt) / size - tapRun) / .34;
   d -= tap * exp(-w * w) * free;
   // Rings close around the pointer as they do around a knot.
@@ -238,7 +235,6 @@ export function createRings(canvas: HTMLCanvasElement, fields: Float32Array): Re
       gl.uniform2f(u("tapAt"), s.tapX * ratio, s.tapY * ratio);
       gl.uniform1f(u("tapRun"), s.tapRun);
       gl.uniform1f(u("tap"), s.tap);
-      gl.uniform1f(u("lean"), s.lean);
       gl.uniform1f(u("gap"), s.gap * ratio);
       gl.uniform1f(u("time"), s.time);
       gl.uniform1f(u("turn"), s.turn);
