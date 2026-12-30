@@ -93,6 +93,19 @@
   }
 
   .next {
-    height: 74vh;
+    height: 82svh;
+  }
+
+  .nextCopy strong {
+    font-size: clamp(42px, 13vw, 100px);
+  }
+
+  .headline {
+    /* Its lines never break, so the longest one sets the size. */
+    font-size: min(11.6vw, 172vw / var(--longest), 7svh) !important;
+  }
+
+  .builds h2 {
+    font-size: clamp(42px, 12.4vw, 96px);
   }
 }

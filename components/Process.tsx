@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, TALL, useGSAP } from "@/lib/gsap";
+import { gsap, NARROW, TALL, useGSAP } from "@/lib/gsap";
 import { LOOKS } from "@/lib/looks";
 import { Rings, type RingsHandle } from "./Rings";
 import { SplitHeading } from "./SplitHeading";
@@ -26,6 +26,7 @@ const STEPS = [
 export function Process() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const film = useRef<HTMLDivElement>(null);
   const rings = useRef<RingsHandle>(null);
 
   useGSAP(
@@ -38,7 +39,7 @@ export function Process() {
         const steps = gsap.utils.toArray<HTMLElement>("[data-step]");
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: root.current, pin: stage.current, start: "top top", end: "+=340%", scrub: 0.8 },
+          scrollTrigger: { trigger: root.current, pin: stage.current, start: () => `${film.current!.offsetTop} top`, end: () => (window.matchMedia(NARROW).matches ? "+=270%" : "+=340%"), scrub: 0.8 },
         });
         gsap.set(r, { zoom: 1.6, grown: 0 });
         // Root: only the middle. Ring: one at a time, each settling before the next. Reach: all the way out.
@@ -81,7 +82,7 @@ export function Process() {
       style={{ "--ground": LOOKS.sapwood.ground } as React.CSSProperties}
     >
       <div ref={stage} className={styles.stage}>
-        <div className={styles.film}>
+        <div ref={film} className={styles.film}>
           <Rings
             shape="mark"
             look="sapwood"

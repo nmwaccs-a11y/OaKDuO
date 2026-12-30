@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, POINTER, useGSAP } from "@/lib/gsap";
+import { closeGrain, linesOf, openGrain, placeGrain } from "@/lib/grain";
+import { gsap, POINTER, TOUCH, useGSAP } from "@/lib/gsap";
 import type { Shape } from "@/lib/rings";
 import { services } from "@/lib/services";
 import { IconHalf } from "./IconHalf";
@@ -34,8 +35,17 @@ function aim(under: Element | null, x: number, y: number): Aim {
   };
 }
 
+/** Buttons fill from where they were entered; each half needs that point in its own terms. */
+function enter(button: HTMLElement, x: number, y: number) {
+  for (const half of button.children as HTMLCollectionOf<HTMLElement>) {
+    const r = half.getBoundingClientRect();
+    half.style.setProperty("--bx", `${x - r.left}px`);
+    half.style.setProperty("--by", `${y - r.top}px`);
+  }
+}
+
 /**
- * The pointer as a knot in the wood. Three things follow from it, all for a mouse only:
+ * The pointer as a knot in the wood. Three things follow from it, the last two for a finger too:
  * - the logo's two halves travel beside it, and part to hold whatever link it is over;
  * - big headings ([data-grain]) show their grain around it: lines to its left, solid rings to its right;
  * - buttons fill with rings from the point where it came in.
@@ -89,47 +99,20 @@ export function Pointer() {
 
         // Headings: rings in the letters, around the pointer.
         let heading: HTMLElement | null = null;
-        const linesOf = (el: HTMLElement) => {
-          const lines = [...el.querySelectorAll<HTMLElement>(".line")];
-          return lines.length ? lines : [el];
-        };
-        const close = (el: HTMLElement) =>
-          gsap.to(linesOf(el), {
-            "--gr": "0px",
-            duration: 0.7,
-            ease: "power3.inOut",
-            overwrite: true,
-            onComplete: () => linesOf(el).forEach((line) => delete line.dataset.grainOn),
-          });
         const grain = (under: Element | null) => {
           const next = under?.closest<HTMLElement>("[data-grain]") ?? null;
           if (next !== heading) {
-            if (heading) close(heading);
+            if (heading) closeGrain(heading);
             heading = next;
-            if (next) {
-              const lines = linesOf(next);
-              lines.forEach((line) => (line.dataset.grainOn = ""));
-              const reach = parseFloat(getComputedStyle(next).fontSize) * 1.25;
-              gsap.to(lines, { "--gr": `${Math.max(90, reach)}px`, duration: 1.1, ease: "rest", overwrite: true });
-            }
+            if (next) openGrain(next);
           }
-          if (!heading) return;
-          for (const line of linesOf(heading)) {
-            const r = line.getBoundingClientRect();
-            line.style.setProperty("--gx", `${x - r.left}px`);
-            line.style.setProperty("--gy", `${y - r.top}px`);
-          }
+          if (heading) placeGrain(heading, x, y);
         };
 
-        // Buttons: each half needs the same point in its own terms.
         const mark = (e: PointerEvent) => {
           const button = (e.target as Element).closest?.<HTMLElement>("[data-button]");
           if (!button || button.contains(e.relatedTarget as Node | null)) return;
-          for (const half of button.children as HTMLCollectionOf<HTMLElement>) {
-            const r = half.getBoundingClientRect();
-            half.style.setProperty("--bx", `${e.clientX - r.left}px`);
-            half.style.setProperty("--by", `${e.clientY - r.top}px`);
-          }
+          enter(button, e.clientX, e.clientY);
         };
 
         const move = (e: PointerEvent) => {
@@ -178,6 +161,40 @@ export function Pointer() {
           document.documentElement.removeEventListener("pointerleave", away);
           window.removeEventListener("scroll", scroll);
           if (heading) linesOf(heading).forEach((line) => delete line.dataset.grainOn);
+        };
+      });
+
+      mm.add(TOUCH, () => {
+        let heading: HTMLElement | null = null;
+        const down = (e: TouchEvent) => {
+          const { clientX: x, clientY: y } = e.touches[0];
+          const under = e.target as Element;
+          const button = under.closest<HTMLElement>("[data-button]");
+          if (button) {
+            enter(button, x, y);
+            button.dataset.pressed = "";
+            gsap.delayedCall(0.9, () => delete button.dataset.pressed);
+          }
+          if (heading) closeGrain(heading);
+          heading = under.closest<HTMLElement>("[data-grain]");
+          if (!heading) return;
+          openGrain(heading);
+          placeGrain(heading, x, y);
+        };
+        const drag = (e: TouchEvent) => heading && placeGrain(heading, e.touches[0].clientX, e.touches[0].clientY);
+        const up = () => {
+          if (heading) closeGrain(heading);
+          heading = null;
+        };
+        document.addEventListener("touchstart", down, { passive: true });
+        document.addEventListener("touchmove", drag, { passive: true });
+        document.addEventListener("touchend", up);
+        document.addEventListener("touchcancel", up);
+        return () => {
+          document.removeEventListener("touchstart", down);
+          document.removeEventListener("touchmove", drag);
+          document.removeEventListener("touchend", up);
+          document.removeEventListener("touchcancel", up);
         };
       });
     },

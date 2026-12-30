@@ -42,7 +42,7 @@ See `.env.example` for both settings.
 There are no pictures on the site. One small WebGL drawing (`lib/rings.ts`) grows rings out of the logo and the service icons: outlines on the left of the seam, solid colour on the right, as in the logo. They bend around the pointer like wood around a knot.
 
 - Where a shape sits comes from CSS: `--x`, `--y` and `--size` on the rings.
-- `--slice: 1` ends the rings above the words, for narrow screens.
+- `--ledge: 1` ends the solid side above the words, for narrow screens.
 - `data-words` marks text the lines should fade behind.
 - Browsers that can't draw them get the stills in `public/rings`.
 
@@ -62,6 +62,13 @@ One idea runs through all of it: the pointer is a knot in the wood.
 | The footer name shows rings inside its letters | `components/Footer.tsx` |
 | A click or tap on the rings sends a ripple out | `components/Rings.tsx`, `lib/rings.ts` |
 | A slice of oak rolls under the studio work | `components/Work.tsx` |
+
+## On a phone
+
+- The rings fill the screen as they do on a computer. `--ledge: 1` (in `components/Rings.module.css`) ends the solid side above the words, so only fine lines run behind them.
+- A finger is the knot: rings, large headings, buttons and the footer name answer to touch. Headings also show their grain once as they arrive (`lib/grain.ts`).
+- Services change with a sideways swipe or a tap on a name; the studio work is a row to swipe through, with the oak slice rolling under it.
+- Full-screen scenes are `100svh + var(--bar)` tall. `--bar` is what the screen gains when the address bar slides away: pictures fill it, words stay above it.
 
 ## Motion rules
 

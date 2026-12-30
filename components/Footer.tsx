@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { gsap, MOTION, POINTER, useGSAP } from "@/lib/gsap";
+import { gsap, MOTION, useGSAP } from "@/lib/gsap";
 import { halfRing, WORD, WORD_LETTERS, WORD_WIDTH } from "@/lib/mark";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -43,8 +43,8 @@ export function Footer() {
           scrollTrigger: { trigger: root.current, start: "top 85%", end: "bottom bottom", scrub: 0.6 },
         });
       });
-      // The name is cut from the same tree: rings open inside the letters, around the pointer.
-      mm.add(POINTER, () => {
+      // The name is cut from the same tree: rings open inside the letters, around the pointer or the finger.
+      mm.add(MOTION, () => {
         const word = root.current!.querySelector<SVGSVGElement>(`.${styles.word}`)!;
         const rings = word.querySelector("[data-cut]");
         const to = {
@@ -52,8 +52,7 @@ export function Footer() {
           y: gsap.quickTo(rings, "y", { duration: 0.5, ease: "power3" }),
         };
         let inside = false;
-        const move = (e: PointerEvent) => {
-          if (e.pointerType === "touch") return;
+        const move = (e: { clientX: number; clientY: number }) => {
           const r = word.getBoundingClientRect();
           const k = WORD_WIDTH / r.width;
           const x = (e.clientX - r.left) * k;
@@ -74,11 +73,22 @@ export function Footer() {
         };
         gsap.set("[data-cut] > *", { scale: 0, svgOrigin: "0 0" });
         gsap.set(rings, { visibility: "visible" });
-        word.addEventListener("pointermove", move);
+        // Touch events go on while the page scrolls; pointer events don't.
+        const mouse = (e: PointerEvent) => void (e.pointerType !== "touch" && move(e));
+        const finger = (e: TouchEvent) => move(e.touches[0]);
+        word.addEventListener("pointermove", mouse);
         word.addEventListener("pointerleave", leave);
+        word.addEventListener("touchstart", finger, { passive: true });
+        word.addEventListener("touchmove", finger, { passive: true });
+        word.addEventListener("touchend", leave);
+        word.addEventListener("touchcancel", leave);
         return () => {
-          word.removeEventListener("pointermove", move);
+          word.removeEventListener("pointermove", mouse);
           word.removeEventListener("pointerleave", leave);
+          word.removeEventListener("touchstart", finger);
+          word.removeEventListener("touchmove", finger);
+          word.removeEventListener("touchend", leave);
+          word.removeEventListener("touchcancel", leave);
         };
       });
     },

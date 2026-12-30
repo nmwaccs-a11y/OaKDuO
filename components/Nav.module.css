@@ -180,8 +180,35 @@
   }
 }
 
-/* A phone on its side: the rings run behind the button. */
-@media (max-width: 859px) and (orientation: landscape) {
+/* The rings run to every edge, so the logo and the button each get a piece of ground. */
+@media (max-width: 859px) {
+  .header[data-clear="true"]:not([data-open="true"]) .logo::before {
+    content: "";
+    position: absolute;
+    inset: -9px -8px -9px -12px;
+    border-radius: 32px;
+    background: var(--ground);
+  }
+
+  @media (max-width: 359px) {
+    .logo svg {
+      height: 34px;
+    }
+  }
+
+  /* Upright, its ground ends exactly at the seam. */
+  @media (max-width: 480px) {
+    .header[data-clear="true"]:not([data-open="true"]) .logo::before {
+      right: auto;
+      width: calc(50vw - var(--gutter) + 12px);
+      border-radius: 32px 0 0 32px;
+    }
+  }
+
+  .logo svg {
+    position: relative;
+  }
+
   .header:not([data-open="true"]) .toggle {
     background: var(--sapwood);
     color: var(--canopy);

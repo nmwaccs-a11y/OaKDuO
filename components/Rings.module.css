@@ -52,28 +52,39 @@
   }
 }
 
+/* On a phone: the shape above, the words below, and the rings still running to every edge. */
 @media (max-width: 859px) {
   .rings {
-    --slice: 1;
+    --ledge: 1;
     --x: 50%;
-    --y: 32%;
-    --size: min(13.5svh, 25vw);
+    --y: 29svh;
+    --size: min(14.5svh, 29vw);
+  }
+
+  /* The still has no ledge, so it stays small enough to clear the words. */
+  .rings i::before {
+    width: 330%;
   }
 }
 
-@media (max-width: 859px) and (max-height: 640px) {
+@media (max-width: 859px) and (max-height: 700px) {
   .rings {
-    --y: 27.5%;
-    --size: 8.5svh;
-    --clear: 84;
+    --y: 27svh;
+    --size: min(12svh, 26vw);
+  }
+}
+
+@media (max-width: 859px) and (max-height: 600px) {
+  .rings {
+    --y: 27svh;
+    --size: 9svh;
   }
 }
 
 /* A phone on its side: back to words on the left, rings on the right. */
 @media (max-width: 859px) and (max-height: 500px) and (orientation: landscape) {
   .rings {
-    --slice: 0;
-    --clear: 0;
+    --ledge: 0;
     --x: 80%;
     --y: 52%;
     --size: 22svh;

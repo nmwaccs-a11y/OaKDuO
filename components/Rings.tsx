@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
-import { gsap, MOTION, POINTER } from "@/lib/gsap";
+import { gsap, MOTION, POINTER, TOUCH } from "@/lib/gsap";
 import { LOOKS, type LookName } from "@/lib/looks";
 import { createRings, loadFields, SHAPES, type Look, type Renderer, type RingState, type Shape } from "@/lib/rings";
 import styles from "./Rings.module.css";
@@ -36,7 +36,7 @@ export type RingsHandle = {
 /**
  * The growth rings behind a scene. Fills its parent.
  * Where the shape sits comes from CSS: --x and --y place its middle, --size is half its width.
- * With --slice: 1 the rings stop above the words, like a slice of a branch, and --clear keeps the top free.
+ * With --ledge: 1 the solid side stops above the words, and only fine lines run on behind them.
  */
 export function Rings({
   shape,
@@ -73,8 +73,10 @@ export function Rings({
 
   useEffect(() => {
     const box = root.current!;
+    const paper = canvas.current!;
     const still = !window.matchMedia(MOTION).matches;
     const pointer = window.matchMedia(POINTER).matches;
+    const touch = window.matchMedia(TOUCH).matches;
     let renderer: Renderer | null = null;
     let dead = false;
     let seen = false;
@@ -82,8 +84,7 @@ export function Rings({
     let ratio = Math.min(window.devicePixelRatio || 1, 2);
     let width = 0;
     let height = 0;
-    let slice = 0;
-    let clear = 0;
+    let ledge = 0;
     const base = { x: 0, y: 0, size: 1 };
     const intro = { value: still ? 1 : 0 };
     const knot = { x: 0, y: 0, value: 0 };
@@ -97,8 +98,6 @@ export function Rings({
       const s = live.current;
       const size = base.size * s.zoom;
       const far = Math.hypot(Math.max(base.x, width - base.x), Math.max(base.y, height - base.y)) / size + 0.4;
-      const room = Math.min(quiet[1] - 26 - base.y, clear ? base.y - clear : 1e5);
-      const most = slice ? Math.max(0, room / size - 0.95) : far;
       renderer.draw({
         from: s.from,
         to: s.to,
@@ -109,7 +108,8 @@ export function Rings({
         y: base.y,
         size,
         // From just the shape to everything.
-        reach: 0.004 + intro.value * (slice ? Math.min(1, s.grown * 2) : s.grown) * most,
+        reach: 0.004 + intro.value * s.grown * far,
+        ledge: ledge && quiet[3] > 0 ? quiet[1] - 22 : 1e5,
         flood: s.flood <= 0 ? -9 : -0.42 + (far + 0.42) * s.flood,
         floodColor: s.floodColor,
         knotX: knot.x,
@@ -134,8 +134,7 @@ export function Rings({
       base.x = p.offsetLeft;
       base.y = p.offsetTop;
       base.size = Math.max(20, p.offsetWidth);
-      slice = parseFloat(getComputedStyle(box).getPropertyValue("--slice")) || 0;
-      clear = parseFloat(getComputedStyle(box).getPropertyValue("--clear")) || 0;
+      ledge = parseFloat(getComputedStyle(box).getPropertyValue("--ledge")) || 0;
       const text = words ? box.closest("section, a")?.querySelectorAll<HTMLElement>(words) : null;
       if (text?.length) {
         quiet[0] = quiet[1] = 1e5;
@@ -175,6 +174,8 @@ export function Rings({
         if (ratio > 1) {
           ratio = Math.max(1, ratio - 0.5);
           renderer?.resize(width, height, ratio);
+          // A canvas is empty once resized, so fill it in the same frame.
+          draw();
         } else tired = true;
       }
       const s = live.current;
@@ -198,7 +199,7 @@ export function Rings({
       try {
         const fields = await loadFields();
         if (dead) return;
-        renderer = createRings(canvas.current!, fields);
+        renderer = createRings(paper, fields);
       } catch {
         renderer = null;
       }
@@ -207,10 +208,22 @@ export function Rings({
         return;
       }
       measure();
+      delete box.dataset.flat;
       box.dataset.ready = "true";
       if (!still) gsap.to(intro, { value: 1, duration: 2.6, ease: "power3.out" });
       run();
     };
+
+    // Phones take the drawing away when memory runs short: show the still, and draw again when they give it back.
+    const lost = (e: Event) => {
+      e.preventDefault();
+      renderer = null;
+      run();
+      delete box.dataset.ready;
+      box.dataset.flat = "true";
+    };
+    paper.addEventListener("webglcontextlost", lost);
+    paper.addEventListener("webglcontextrestored", start);
 
     let started = false;
     const near = new IntersectionObserver(
@@ -234,14 +247,14 @@ export function Rings({
     document.addEventListener("visibilitychange", run);
 
     const section = box.closest<HTMLElement>("section, a");
-    const to = pointer
+    const to = pointer || touch
       ? {
           x: gsap.quickTo(knot, "x", { duration: 0.9, ease: "power3" }),
           y: gsap.quickTo(knot, "y", { duration: 0.9, ease: "power3" }),
           value: gsap.quickTo(knot, "value", { duration: 1.1, ease: "power2" }),
         }
       : null;
-    const move = (e: PointerEvent) => {
+    const move = (e: { clientX: number; clientY: number }) => {
       const r = box.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
@@ -255,7 +268,14 @@ export function Rings({
       to!.value(1);
     };
     const leave = () => to!.value(0);
-    if (to) {
+    // A finger keeps its knot while it scrolls; pointer events stop there, touch events don't.
+    const finger = (e: TouchEvent) => move(e.touches[0]);
+    if (touch) {
+      section?.addEventListener("touchstart", finger, { passive: true });
+      section?.addEventListener("touchmove", finger, { passive: true });
+      section?.addEventListener("touchend", leave);
+      section?.addEventListener("touchcancel", leave);
+    } else if (pointer) {
       section?.addEventListener("pointermove", move, { passive: true });
       section?.addEventListener("pointerleave", leave);
     }
@@ -275,10 +295,16 @@ export function Rings({
       seen = false;
       run();
       gsap.killTweensOf([intro, knot, tap]);
+      paper.removeEventListener("webglcontextlost", lost);
+      paper.removeEventListener("webglcontextrestored", start);
       near.disconnect();
       onScreen.disconnect();
       sized.disconnect();
       document.removeEventListener("visibilitychange", run);
+      section?.removeEventListener("touchstart", finger);
+      section?.removeEventListener("touchmove", finger);
+      section?.removeEventListener("touchend", leave);
+      section?.removeEventListener("touchcancel", leave);
       section?.removeEventListener("pointermove", move);
       section?.removeEventListener("pointerleave", leave);
       section?.removeEventListener("click", knock);

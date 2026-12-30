@@ -65,7 +65,7 @@ export function Nav() {
   const ink = open || !top || inkOn(LOOKS[service?.look ?? "sapwood"].ground) === "#0e2a22" ? "dark" : "light";
 
   return (
-    <header className={styles.header} data-hidden={hidden && !open} data-open={open} data-clear={top} data-ink={ink}>
+    <header className={styles.header} data-hidden={hidden && !open} data-open={open} data-clear={top} data-ink={ink} style={{ "--ground": LOOKS[service?.look ?? "sapwood"].ground } as React.CSSProperties}>
       <nav aria-label="Main" className={`wrap ${styles.bar}`}>
         <Link href="/" className={styles.logo} data-pointer="plain" onClick={close} aria-label="OaKDuO Technologies, home">
           <Logo full rings={plain ? "currentColor" : undefined} leaf={ink === "dark" ? "currentColor" : undefined} />

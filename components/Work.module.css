@@ -35,6 +35,10 @@
   max-width: 29em;
 }
 
+.row {
+  display: contents;
+}
+
 .panel {
   display: grid;
   align-content: center;
@@ -117,8 +121,66 @@
   width: 58vw;
 }
 
-@media (max-width: 859px) {
-  .track > .panel:nth-of-type(n + 2) .piece {
-    height: 440px;
+/* A phone: one row to swipe through, the next piece always showing at the edge. */
+@media (max-width: 899px) {
+  .track {
+    gap: 44px;
+    padding-bottom: 0;
+  }
+
+  .row {
+    display: flex;
+    gap: 14px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    padding-bottom: 96px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .panel {
+    flex: none;
+    align-content: start;
+    width: min(84vw, 520px);
+    scroll-snap-align: start;
+  }
+
+  .piece,
+  .panel:not(:first-of-type) .piece {
+    height: 624px;
+  }
+
+  .next {
+    flex: none;
+    width: calc(100vw - var(--gutter) * 2);
+    height: 624px;
+    padding-left: 14px;
+    scroll-snap-align: end;
+  }
+
+  .next p {
+    font-size: clamp(52px, 15vw, 110px);
+  }
+
+  .slice {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .slice {
+    display: none;
   }
 }
