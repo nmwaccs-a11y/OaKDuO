@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { DESKTOP, gsap, useGSAP } from "@/lib/gsap";
+import { DESKTOP, gsap, MOTION, useGSAP } from "@/lib/gsap";
 import { AcornRun } from "./AcornRun";
 import { ButtonLink } from "./Button";
 import { Identity } from "./Identity";
@@ -19,22 +19,31 @@ export function Work() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
   const slice = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
+      // A slice of oak rolls along under the work, one turn for every length of its own edge.
+      const roll = (part: number, start = -1) => {
+        const log = slice.current!;
+        const size = log.offsetWidth;
+        const run = gsap.utils.interpolate(start * size, window.innerWidth + (start < 0 ? 0 : -(1 + start) * size), part);
+        gsap.set(log, { x: run, rotation: (run / (Math.PI * size)) * 360 });
+      };
+      // On a phone the work is a row to swipe through, and the slice rolls under the finger.
+      mm.add(`(max-width: 899px) and ${MOTION}`, () => {
+        const el = row.current!;
+        const swipe = () => roll(el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth), 0.35);
+        swipe();
+        el.addEventListener("scroll", swipe, { passive: true });
+        return () => el.removeEventListener("scroll", swipe);
+      });
       mm.add(DESKTOP, () => {
         stage.current!.dataset.pinned = "true";
-        const distance = () => track.current!.scrollWidth - window.innerWidth;
-        // A slice of oak rolls along under the work, one turn for every length of its own edge.
-        const log = slice.current!;
-        const roll = (part: number) => {
-          const size = log.offsetWidth;
-          const run = (window.innerWidth + size) * part - size;
-          gsap.set(log, { x: run, rotation: (run / (Math.PI * size)) * 360 });
-        };
         roll(0);
+        const distance = () => track.current!.scrollWidth - window.innerWidth;
         const reel = { at: 0 };
         const slide = gsap.timeline({
           defaults: { ease: "none", duration: 1 },
@@ -80,6 +89,7 @@ export function Work() {
             </p>
           </div>
 
+          <div ref={row} className={styles.row}>
           {PIECES.map((p) => (
             <article key={p.title} data-panel className={styles.panel}>
               <div className={styles.piece}>{p.piece}</div>
@@ -93,6 +103,7 @@ export function Work() {
           <div data-panel className={styles.next}>
             <p data-grain="">The next one could be yours.</p>
             <ButtonLink href="/#contact" variant="canopy">Start a project</ButtonLink>
+          </div>
           </div>
         </div>
         <div ref={slice} className={styles.slice} aria-hidden="true">

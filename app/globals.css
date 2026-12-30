@@ -14,8 +14,16 @@
   --gutter: clamp(20px, 5vw, 80px);
   --band: clamp(104px, 15vw, 240px);
   --nav-h: 96px;
+  /* What a phone gains when its address bar slides away. Pictures fill it; words stay above it. */
+  --bar: 0px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --door: cubic-bezier(0.76, 0, 0.18, 1);
+}
+
+@media (max-width: 859px) {
+  :root {
+    --bar: calc(100lvh - 100svh);
+  }
 }
 
 *,

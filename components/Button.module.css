@@ -106,6 +106,14 @@
   }
 }
 
+/* The same rings under a finger. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .button[data-pressed] .label,
+  .button[data-pressed] .tip {
+    --grow: 300px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button,
   .button * {

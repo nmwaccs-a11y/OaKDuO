@@ -111,7 +111,7 @@
 /* Live: one screen that every service grows out of in turn. */
 .stage[data-pinned] {
   height: 100vh;
-  height: 100svh;
+  height: calc(100svh + var(--bar));
 }
 
 .stage[data-pinned] .live {
@@ -186,15 +186,35 @@
   }
 
   .link h3 {
-    font-size: clamp(38px, 11.4vw, 84px);
+    font-size: clamp(40px, 13vw, 100px);
+  }
+
+  .stage[data-pinned] {
+    touch-action: pan-y;
   }
 
   .stage[data-pinned] .names {
-    display: none;
+    left: var(--gutter);
+    bottom: calc(clamp(14px, 3svh, 28px) + var(--bar));
+    gap: 26px;
+    width: max-content;
+  }
+
+  .names button {
+    padding: 12px 0;
+    font-size: 16px;
+    white-space: nowrap;
+    opacity: 0.9;
+    transition: opacity 0.5s;
+  }
+
+  .names button[data-active="true"] {
+    opacity: 1;
+    box-shadow: 0 -8px 0 -6px currentColor inset;
   }
 
   .stage[data-pinned] .words {
-    padding-bottom: clamp(36px, 8svh, 72px);
+    padding-bottom: calc(clamp(74px, 12svh, 104px) + var(--bar));
   }
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, SplitText, TALL, useGSAP } from "@/lib/gsap";
+import { gsap, NARROW, SplitText, TALL, useGSAP } from "@/lib/gsap";
 import { inkOn, LOOKS, type LookName } from "@/lib/looks";
 import type { Shape } from "@/lib/rings";
 import { Rings, type RingsHandle } from "./Rings";
@@ -38,7 +38,7 @@ export function Opening({
         gsap
           .timeline({
             defaults: { ease: "none" },
-            scrollTrigger: { trigger: root.current, pin: stage.current, start: "top top", end: "+=240%", scrub: 0.7 },
+            scrollTrigger: { trigger: root.current, pin: stage.current, start: "top top", end: () => (window.matchMedia(NARROW).matches ? "+=190%" : "+=240%"), scrub: 0.7 },
           })
           .to("[data-copy]", { yPercent: -14, autoAlpha: 0, duration: 0.34, ease: "power1.in" }, 0.02)
           .fromTo(rings.current, { flood: 0 }, { flood: 1, duration: 1.05, ease: "power2.in" }, 0.06)

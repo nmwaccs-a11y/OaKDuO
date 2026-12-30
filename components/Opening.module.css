@@ -11,7 +11,7 @@
 .over {
   position: relative;
   height: 100vh;
-  height: 100svh;
+  height: calc(100svh + var(--bar));
   min-height: 540px;
   overflow: hidden;
   background: var(--ground);
@@ -23,7 +23,7 @@
   height: 100%;
   display: flex;
   align-items: flex-end;
-  padding-bottom: clamp(28px, 6vh, 64px);
+  padding-bottom: calc(clamp(28px, 6vh, 64px) + var(--bar));
   pointer-events: none;
 }
 
@@ -77,13 +77,13 @@
 
 .statement {
   max-width: 21em;
-  font: 600 clamp(29px, min(4.7vw, 8.4vh), 100px) / 1.1 var(--font-display);
+  font: 600 clamp(33px, min(4.7vw, 8.4vh), 100px) / 1.1 var(--font-display);
   letter-spacing: -0.045em;
 }
 
 .stage[data-pinned] {
   height: 100vh;
-  height: 100svh;
+  height: calc(100svh + var(--bar));
 }
 
 .stage[data-pinned] .over,
@@ -104,7 +104,7 @@
 
 @media (max-width: 859px) {
   .copy h1 {
-    font-size: clamp(38px, 11.4vw, 84px);
+    font-size: clamp(38px, 12.2vw, 96px);
   }
 }
 

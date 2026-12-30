@@ -32,7 +32,11 @@ export function ServiceHero({ service }: { service: Service }) {
         </div>
       }
     >
-      <h1 className={styles.headline} data-words>
+      <h1
+        className={styles.headline}
+        data-words
+        style={{ "--longest": Math.max(...service.headline.map((line) => line.length)) } as React.CSSProperties}
+      >
         <RisingLines lines={service.headline} />
       </h1>
       <div className={opening.lower} data-words>
@@ -125,7 +129,7 @@ export function NextService({ service }: { service: Service }) {
     >
       <Rings shape={service.shape} look={service.look} words="[data-words]" />
       <span className={`wrap ${styles.nextCopy}`} data-next-copy>
-        <small>Next service</small>
+        <small data-words>Next service</small>
         <strong data-words>{service.title}</strong>
       </span>
     </Link>

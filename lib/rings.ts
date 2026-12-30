@@ -46,6 +46,8 @@ export type RingState = {
   /** Gap at the seam in CSS pixels. */
   gap: number;
   time: number;
+  /** On a narrow screen the solid side ends here, in CSS pixels from the top; only lines run on behind the words. */
+  ledge: number;
   /** Where the words are: left, top, right, bottom. Lines fade behind them. */
   quiet: [number, number, number, number];
 };
@@ -95,7 +97,7 @@ precision highp float;
 precision highp sampler2DArray;
 uniform sampler2DArray fields;
 uniform vec2 centre, knotAt, tapAt;
-uniform float height, size, dpr, reach, flood, knot, gap, time, turn, reachFar, tapRun, tap;
+uniform float height, size, dpr, reach, ledge, flood, knot, gap, time, turn, reachFar, tapRun, tap;
 uniform vec2 layer;
 uniform vec3 floodColor;
 uniform vec4 quiet; // left, top, right, bottom of the words
@@ -157,6 +159,7 @@ void main(){
   t += .2 * sin(t * 1.7 + .6) + .09 * sin(t * 4.1);
   float e = max(fwidth(t), 1e-5);
   float side = clamp((frag.x - centre.x) / 1. + .5, 0., 1.);
+  side *= max(clamp(ledge - frag.y + .5, 0., 1.), smoothstep(px, 0., d));
   float cut = m > 0. && m < 1. ? clamp((m - .5) / max(fwidth(m), 1e-5) + .5, 0., 1.) : m;
   // Lines thin out behind words, so the words stay easy to read.
   vec2 out2 = max(max(quiet.xy - frag, frag - quiet.zw), 0.);
@@ -230,6 +233,7 @@ export function createRings(canvas: HTMLCanvasElement, fields: Float32Array): Re
       gl.uniform1f(u("dpr"), ratio);
       gl.uniform1f(u("reach"), s.reach);
       gl.uniform1f(u("reachFar"), far / (s.size * ratio) + 0.95);
+      gl.uniform1f(u("ledge"), s.ledge * ratio);
       gl.uniform1f(u("flood"), s.flood);
       gl.uniform1f(u("knot"), s.knot);
       gl.uniform2f(u("tapAt"), s.tapX * ratio, s.tapY * ratio);

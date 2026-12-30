@@ -60,7 +60,7 @@
 
 .stage[data-pinned] {
   height: 100vh;
-  height: 100svh;
+  height: calc(100svh + var(--bar));
 }
 
 .stage[data-pinned] .film {
@@ -95,22 +95,53 @@
 }
 
 @media (max-width: 859px) {
-
   .film .rings {
     --x: 50%;
-    --y: 40%;
-    --size: min(9.5svh, 22vw);
-    --clear: 150;
+    --y: 50%;
+    --size: min(22vw, 22svh);
+  }
+
+  .heading {
+    font-size: clamp(38px, 11vw, 76px);
+    text-wrap: balance;
+  }
+
+  /* The heading goes by first, then the scene has the whole screen. */
+  .stage[data-pinned] {
+    height: auto;
+  }
+
+  .stage[data-pinned] .film {
+    top: auto;
+    height: calc(100svh + var(--bar));
+  }
+
+  .stage[data-pinned] .film .rings {
+    --y: 29svh;
+    --size: min(10.5svh, 22vw);
   }
 
   .stage[data-pinned] .grid {
-    padding-top: 88px;
+    height: auto;
+    gap: 0;
+    padding-block: var(--band) 0;
+  }
+
+  .stage[data-pinned] .steps {
+    height: calc(100svh + var(--bar));
+    margin-top: 32px;
+    padding-bottom: calc(clamp(20px, 4svh, 44px) + var(--bar));
+  }
+
+  .stage[data-pinned] .steps h3 {
+    font-size: min(32vw, 17svh);
+    margin-left: -0.05em;
   }
 
   /* The names stay on one line however long the text under them is. */
   .stage[data-pinned] .steps > li {
     display: grid;
-    grid-template-rows: auto minmax(130px, auto);
+    grid-template-rows: auto minmax(118px, auto);
   }
 
   .stage[data-pinned] .steps p {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, TALL, useGSAP } from "@/lib/gsap";
+import { gsap, NARROW, TALL, useGSAP } from "@/lib/gsap";
 import { inkOn, LOOKS } from "@/lib/looks";
 import { services } from "@/lib/services";
 import { Link } from "./Motion";
@@ -28,6 +28,7 @@ export function Services() {
         const items = gsap.utils.toArray<HTMLElement>("[data-service]");
         const names = gsap.utils.toArray<HTMLElement>("[data-name]");
         const grow = gsap.parseEase("power2.inOut");
+        const narrow = window.matchMedia(NARROW);
         let shown = -1;
 
         const show = (index: number) => {
@@ -46,6 +47,9 @@ export function Services() {
             { yPercent: 0, duration: shown < 0 ? 0 : 1, delay: shown < 0 ? 0 : 0.32, ease: "rest", stagger: 0.07, overwrite: true },
           );
           names.forEach((n, i) => (n.dataset.active = String(i === index)));
+          // On a phone the row of names slides, so the one on screen always comes first.
+          const row = names[index].parentElement!;
+          gsap.to(row, { x: narrow.matches ? -names[index].offsetLeft : 0, duration: shown < 0 ? 0 : 0.9, ease: "rest", overwrite: true });
           shown = index;
           // The ink changes with the ground it is written on.
           el.style.setProperty("--ink", inkOn(LOOKS[services[index].look].ground));
@@ -102,7 +106,7 @@ export function Services() {
             if (sprout.open && Math.abs(reel.at - sprout.at) > 0.04) close();
             paint();
           },
-          scrollTrigger: { trigger: el, pin: true, start: "top top", end: `+=${COUNT * 85}%`, scrub: 0.6 },
+          scrollTrigger: { trigger: el, pin: true, start: "top top", end: () => `+=${COUNT * (narrow.matches ? 70 : 85)}%`, scrub: 0.6 },
         });
         gsap.set(items.flatMap((item) => [...item.querySelectorAll("[data-line]")]), { yPercent: 112 });
         paint();
@@ -125,6 +129,20 @@ export function Services() {
         const point = (e: PointerEvent) => {
           if (e.pointerType !== "touch") open(names.indexOf(e.currentTarget as HTMLElement));
         };
+        // A sideways swipe goes one service on or back.
+        let from: Touch | null = null;
+        const down = (e: TouchEvent) => {
+          from = e.touches.length === 1 ? e.touches[0] : null;
+        };
+        const up = (e: TouchEvent) => {
+          if (!from) return;
+          const x = e.changedTouches[0].clientX - from.clientX;
+          const y = e.changedTouches[0].clientY - from.clientY;
+          from = null;
+          if (Math.abs(x) > 44 && Math.abs(x) > Math.abs(y) * 1.6) bring(gsap.utils.clamp(0, COUNT - 1, shown - Math.sign(x)));
+        };
+        el.addEventListener("touchstart", down, { passive: true });
+        el.addEventListener("touchend", up);
         names.forEach((n) => {
           n.addEventListener("pointerenter", point);
           n.addEventListener("pointerleave", close);
@@ -133,6 +151,8 @@ export function Services() {
         names.forEach((n) => n.addEventListener("click", press));
         return () => {
           el.removeEventListener("focusin", focus);
+          el.removeEventListener("touchstart", down);
+          el.removeEventListener("touchend", up);
           names.forEach((n) => {
             n.removeEventListener("click", press);
             n.removeEventListener("pointerenter", point);

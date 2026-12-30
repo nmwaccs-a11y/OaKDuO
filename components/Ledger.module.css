@@ -158,19 +158,50 @@
   padding: 0 18px;
 }
 
-@media (max-width: 859px) {
+@media (max-width: 899px) {
   .ledger {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    height: auto;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 14px;
+  }
+
+  .orders li {
+    padding-block: 6px;
+  }
+
+  .orders button {
+    width: min(104px, 24vw);
   }
 
   .shelf {
-    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
   .shelf > div {
-    min-height: 90px;
+    min-height: 118px;
+  }
+
+  .name {
+    flex-direction: column;
+    font-size: min(14px, 3.6vw);
+    white-space: nowrap;
+  }
+
+  .name b {
+    font: 600 26px/1.1 var(--font-display);
+    letter-spacing: -0.04em;
+  }
+
+  .shelf button {
+    justify-self: stretch;
+    padding: 4px 6px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .note {
+    min-height: 44px;
+    line-height: 1.25;
   }
 }
 

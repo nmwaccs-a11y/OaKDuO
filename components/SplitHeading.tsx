@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, MOTION, SplitText, useGSAP } from "@/lib/gsap";
+import { sweepGrain } from "@/lib/grain";
+import { gsap, MOTION, SplitText, TOUCH, useGSAP } from "@/lib/gsap";
 
 /** A section heading whose lines rise into place the first time it is seen. */
 export function SplitHeading({
@@ -19,6 +20,7 @@ export function SplitHeading({
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION, () => {
+      const touch = window.matchMedia(TOUCH).matches;
       SplitText.create(ref.current, {
         type: "lines",
         mask: "lines",
@@ -31,7 +33,7 @@ export function SplitHeading({
             duration: 1.6,
             ease: "rest",
             stagger: 0.11,
-            scrollTrigger: { trigger: ref.current, start: "top 86%", once: true },
+            scrollTrigger: { trigger: ref.current, start: "top 86%", once: true, onEnter: () => void (touch && sweepGrain(ref.current!, 1)) },
           }),
       });
     });
