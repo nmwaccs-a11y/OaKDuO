@@ -175,6 +175,8 @@ html.lenis body {
   /* Wide enough to read as rings, whatever the size of the letters. */
   --step: max(0.085em, 10px);
   --band-w: max(0.14em, 15px);
+  /* Closes with the rings, so no cut is left in the letters. */
+  --gap: min(0.035em, var(--gr) * 0.08);
   --cut: var(--grain-line, var(--sapwood));
   --one: var(--grain-one, var(--acorn));
   --two: var(--grain-two, var(--leaf));
@@ -192,8 +194,8 @@ html.lenis body {
   background-position:
     0 0,
     0 0,
-    calc(var(--gx) + 0.035em) 0,
-    calc(var(--gx) + 0.035em) 0;
+    calc(var(--gx) + var(--gap)) 0,
+    calc(var(--gx) + var(--gap)) 0;
   background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;

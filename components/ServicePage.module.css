@@ -4,7 +4,6 @@
 
 .builds {
   --rule: color-mix(in srgb, var(--canopy) 28%, var(--sapwood));
-  position: relative;
   padding: var(--band) 0;
   background: var(--sapwood);
   color: var(--canopy);

@@ -5,7 +5,6 @@ import { gsap, TALL, useGSAP } from "@/lib/gsap";
 import { inkOn, LOOKS } from "@/lib/looks";
 import { services } from "@/lib/services";
 import { Link } from "./Motion";
-import { RingEdge } from "./RingEdge";
 import { Rings, type RingsHandle } from "./Rings";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./Services.module.css";
@@ -156,7 +155,6 @@ export function Services() {
       className={styles.services}
       style={{ "--ground": LOOKS[services[0].look].ground } as React.CSSProperties}
     >
-      <RingEdge ground="acorn" />
       <div className={`wrap ${styles.intro}`}>
         <SplitHeading>If it runs on a screen and solves a problem, <span style={{ whiteSpace: "nowrap" }}>we make it</span></SplitHeading>
       </div>

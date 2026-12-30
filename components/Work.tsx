@@ -6,7 +6,6 @@ import { AcornRun } from "./AcornRun";
 import { ButtonLink } from "./Button";
 import { Identity } from "./Identity";
 import { Ledger } from "./Ledger";
-import { RingEdge } from "./RingEdge";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./Work.module.css";
 
@@ -71,7 +70,6 @@ export function Work() {
 
   return (
     <section ref={root} id="work" tabIndex={-1} className={styles.work}>
-      <RingEdge ground="acorn" />
       <div ref={stage} className={styles.stage}>
         <div ref={track} className={styles.track}>
           <div className={styles.intro}>

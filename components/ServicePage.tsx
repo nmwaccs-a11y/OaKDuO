@@ -9,7 +9,6 @@ import { GrainRule } from "./GrainRule";
 import { Link } from "./Motion";
 import { Opening, RisingLines } from "./Opening";
 import opening from "./Opening.module.css";
-import { RingEdge } from "./RingEdge";
 import { Rings } from "./Rings";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./ServicePage.module.css";
@@ -74,7 +73,6 @@ export function ServiceBody({ service }: { service: Service }) {
 
   return (
     <section ref={root} className={styles.builds}>
-      <RingEdge ground="sapwood" />
       <div className="wrap">
         <SplitHeading>What we’d build</SplitHeading>
         <ul>

@@ -60,8 +60,7 @@ One idea runs through all of it: the pointer is a knot in the wood.
 | Dividing lines open around the pointer | `components/GrainRule.tsx` |
 | Pointing at a service name lets it sprout inside the one on screen | `components/Services.tsx` |
 | The footer name shows rings inside its letters | `components/Footer.tsx` |
-| A click or tap on the rings sends a ripple out; fast scrolling makes the outer rings trail | `components/Rings.tsx`, `lib/rings.ts` |
-| Sections arrive as a swelling slice of trunk | `components/RingEdge.tsx` |
+| A click or tap on the rings sends a ripple out | `components/Rings.tsx`, `lib/rings.ts` |
 | A slice of oak rolls under the studio work | `components/Work.tsx` |
 
 ## Motion rules
