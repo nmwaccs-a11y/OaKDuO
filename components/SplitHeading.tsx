@@ -37,7 +37,7 @@ export function SplitHeading({
     });
   });
   return (
-    <Tag ref={ref} id={id} className={className}>
+    <Tag ref={ref} id={id} data-grain="" className={className}>
       {children}
     </Tag>
   );

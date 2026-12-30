@@ -5,9 +5,11 @@ import { gsap, MOTION, TALL, useGSAP } from "@/lib/gsap";
 import { inkOn, LOOKS } from "@/lib/looks";
 import type { Service } from "@/lib/services";
 import { ButtonLink } from "./Button";
+import { GrainRule } from "./GrainRule";
 import { Link } from "./Motion";
 import { Opening, RisingLines } from "./Opening";
 import opening from "./Opening.module.css";
+import { RingEdge } from "./RingEdge";
 import { Rings } from "./Rings";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./ServicePage.module.css";
@@ -72,14 +74,15 @@ export function ServiceBody({ service }: { service: Service }) {
 
   return (
     <section ref={root} className={styles.builds}>
+      <RingEdge ground="sapwood" />
       <div className="wrap">
         <SplitHeading>What we’d build</SplitHeading>
         <ul>
           {service.builds.map((b) => (
             <li key={b.title} data-item>
-              <span data-rule className={styles.rule} />
+              <GrainRule />
               <h3>
-                <span data-line>{b.title}</span>
+                <span data-line data-grain="">{b.title}</span>
               </h3>
               <p>
                 <span data-line>{b.text}</span>
@@ -105,7 +108,7 @@ export function NextService({ service }: { service: Service }) {
       mm.add(TALL, () => {
         gsap.from("[data-next-copy] > *", {
           yPercent: 60,
-          autoAlpha: 0,
+          opacity: 0, // not autoAlpha: the link needs its name before it is on screen
           duration: 1.4,
           ease: "rest",
           stagger: 0.12,

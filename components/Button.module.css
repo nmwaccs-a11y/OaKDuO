@@ -17,8 +17,17 @@
   display: grid;
   align-items: center;
   height: 56px;
-  background: var(--face);
-  transition: background 0.5s;
+  /* A solid middle and two rings running ahead of it. */
+  background: radial-gradient(
+    circle at var(--bx, 50%) var(--by, 50%),
+    var(--fill) calc(var(--grow) - 34px),
+    var(--face) calc(var(--grow) - 33px) calc(var(--grow) - 22px),
+    var(--fill) calc(var(--grow) - 21px) calc(var(--grow) - 14px),
+    var(--face) calc(var(--grow) - 13px) calc(var(--grow) - 5px),
+    var(--fill) calc(var(--grow) - 4px) calc(var(--grow) - 1px),
+    var(--face) var(--grow)
+  );
+  transition: --grow 0.95s var(--ease);
 }
 
 .label {
@@ -61,17 +70,20 @@
 
 .acorn {
   --face: var(--acorn);
+  --fill: var(--catkin);
   --ink: var(--canopy);
 }
 
 /* For the nav: takes the colour of whatever it sits on. */
 .glass {
   --face: color-mix(in srgb, currentColor 14%, transparent);
+  --fill: var(--catkin);
   --ink: inherit;
 }
 
 .canopy {
   --face: var(--canopy);
+  --fill: var(--leaf);
   --ink: var(--sapwood);
 }
 
@@ -80,9 +92,9 @@
     gap: 9px;
   }
 
-  .glass:hover {
-    --face: var(--acorn);
-    color: var(--canopy);
+  .button:hover .label,
+  .button:hover .tip {
+    --grow: 300px;
   }
 
   .button:hover .tip svg:first-child {

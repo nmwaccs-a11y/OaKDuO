@@ -5,6 +5,7 @@ import { gsap, TALL, useGSAP } from "@/lib/gsap";
 import { inkOn, LOOKS } from "@/lib/looks";
 import { services } from "@/lib/services";
 import { Link } from "./Motion";
+import { RingEdge } from "./RingEdge";
 import { Rings, type RingsHandle } from "./Rings";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./Services.module.css";
@@ -51,26 +52,57 @@ export function Services() {
           el.style.setProperty("--ink", inkOn(LOOKS[services[index].look].ground));
         };
 
+        // Pointing at a name lets that service sprout inside the one on screen, before you go there.
+        // `rest` first brings a half-finished change to its nearer end, so there is one service to sprout from.
+        const sprout = { index: 0, size: 0, rest: 0, at: 0, open: false };
         const reel = { at: 0 };
         const paint = () => {
           const i = Math.min(COUNT - 1, Math.floor(reel.at));
           const part = reel.at - i;
           const turn = i === COUNT - 1 ? 0 : grow(gsap.utils.clamp(0, 1, (part - HOLD) / (1 - HOLD)));
           const next = Math.min(COUNT - 1, i + 1);
+          const near = turn > 0.42 ? 1 : 0;
           const r = rings.current;
           if (r) {
-            r.from = services[i].shape;
-            r.a = LOOKS[services[i].look];
-            r.to = services[next].shape;
-            r.b = LOOKS[services[next].look];
-            r.turn = turn;
+            const small = sprout.rest === 1 && sprout.size > 0;
+            const from = small && near ? next : i;
+            const to = small ? sprout.index : next;
+            r.from = services[from].shape;
+            r.a = LOOKS[services[from].look];
+            r.to = services[to].shape;
+            r.b = LOOKS[services[to].look];
+            r.turn = small ? (to === from ? 0 : sprout.size) : turn + (near - turn) * sprout.rest;
           }
-          show(turn > 0.42 ? next : i);
+          show(near ? next : i);
+        };
+        let play: gsap.core.Timeline | null = null;
+        const move = () => {
+          play?.kill();
+          return (play = gsap.timeline({ onUpdate: paint }));
+        };
+        const open = (index: number) => {
+          // Going from name to name: the last one closes before the next one opens.
+          const tl = move();
+          if (sprout.size && sprout.index !== index) tl.to(sprout, { size: 0, duration: 0.2, ease: "power2.in" });
+          tl.call(() => {
+            sprout.index = index;
+          });
+          if (sprout.rest < 1) tl.to(sprout, { rest: 1, duration: 0.35 * (1 - sprout.rest), ease: "power2.inOut" });
+          tl.to(sprout, { size: 0.33, duration: 0.9, ease: "back.out(1.5)" });
+          sprout.open = true;
+          sprout.at = reel.at;
+        };
+        const close = () => {
+          sprout.open = false;
+          move().to(sprout, { size: 0, duration: 0.4, ease: "power2.inOut" }).to(sprout, { rest: 0, duration: 0.5, ease: "power2.inOut" });
         };
         const scene = gsap.to(reel, {
           at: COUNT - 1 + HOLD,
           ease: "none",
-          onUpdate: paint,
+          onUpdate: () => {
+            if (sprout.open && Math.abs(reel.at - sprout.at) > 0.04) close();
+            paint();
+          },
           scrollTrigger: { trigger: el, pin: true, start: "top top", end: `+=${COUNT * 85}%`, scrub: 0.6 },
         });
         gsap.set(items.flatMap((item) => [...item.querySelectorAll("[data-line]")]), { yPercent: 112 });
@@ -91,11 +123,23 @@ export function Services() {
           const index = names.indexOf(e.currentTarget as HTMLElement);
           if (index >= 0) bring(index);
         };
+        const point = (e: PointerEvent) => {
+          if (e.pointerType !== "touch") open(names.indexOf(e.currentTarget as HTMLElement));
+        };
+        names.forEach((n) => {
+          n.addEventListener("pointerenter", point);
+          n.addEventListener("pointerleave", close);
+        });
         el.addEventListener("focusin", focus);
         names.forEach((n) => n.addEventListener("click", press));
         return () => {
           el.removeEventListener("focusin", focus);
-          names.forEach((n) => n.removeEventListener("click", press));
+          names.forEach((n) => {
+            n.removeEventListener("click", press);
+            n.removeEventListener("pointerenter", point);
+            n.removeEventListener("pointerleave", close);
+          });
+          play?.kill();
           items.forEach((item) => delete item.dataset.active);
           delete el.dataset.pinned;
         };
@@ -112,6 +156,7 @@ export function Services() {
       className={styles.services}
       style={{ "--ground": LOOKS[services[0].look].ground } as React.CSSProperties}
     >
+      <RingEdge ground="acorn" />
       <div className={`wrap ${styles.intro}`}>
         <SplitHeading>If it runs on a screen and solves a problem, <span style={{ whiteSpace: "nowrap" }}>we make it</span></SplitHeading>
       </div>
@@ -148,7 +193,7 @@ export function Services() {
             </li>
           ))}
         </ul>
-        <div className={styles.names} aria-hidden="true">
+        <div className={styles.names} data-pointer="small" aria-hidden="true">
           {services.map((s) => (
             <button key={s.slug} type="button" tabIndex={-1} data-name>
               {s.title}

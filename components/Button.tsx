@@ -55,7 +55,7 @@ function Face({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Two halves either side of a gap, like the logo. The gap opens a little under the pointer. */
+/** Two halves either side of a gap, like the logo. The gap opens under the pointer, and rings fill both halves from where it came in. */
 export function ButtonLink({
   href,
   variant = "acorn",
@@ -69,7 +69,7 @@ export function ButtonLink({
 }) {
   const ref = useMagnet<HTMLAnchorElement>();
   return (
-    <Link ref={ref} href={href} onClick={onClick} className={`${styles.button} ${styles[variant]}`}>
+    <Link ref={ref} href={href} onClick={onClick} data-button="" className={`${styles.button} ${styles[variant]}`}>
       <Face>{children}</Face>
     </Link>
   );
@@ -78,7 +78,7 @@ export function ButtonLink({
 export function SubmitButton({ children, disabled }: { children: React.ReactNode; disabled?: boolean }) {
   const ref = useMagnet<HTMLButtonElement>();
   return (
-    <button ref={ref} type="submit" disabled={disabled} className={`${styles.button} ${styles.canopy}`}>
+    <button ref={ref} type="submit" disabled={disabled} data-button="" className={`${styles.button} ${styles.canopy}`}>
       <Face>{children}</Face>
     </button>
   );

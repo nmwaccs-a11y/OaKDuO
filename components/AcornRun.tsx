@@ -85,7 +85,7 @@ export function AcornRun() {
   };
 
   return (
-    <div ref={box} className={styles.game} data-mode={state.mode}>
+    <div ref={box} className={styles.game} data-alone="" data-mode={state.mode}>
       <canvas
         ref={canvas}
         role="img"

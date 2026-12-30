@@ -8,6 +8,11 @@
   padding-block: var(--band) clamp(40px, 7vw, 110px);
 }
 
+.intro {
+  --grain-line: var(--acorn);
+  --grain-one: var(--sapwood);
+}
+
 .intro h2 {
   max-width: 15em;
   font-size: clamp(38px, 6.1vw, 124px);

@@ -98,7 +98,7 @@ export function Process() {
               <li key={s.name} data-step>
                 <div data-words className={styles.words}>
                   <h3>
-                    <span data-line>{s.name}</span>
+                    <span data-line data-grain="">{s.name}</span>
                   </h3>
                   <p>
                     <span data-line>{s.text}</span>

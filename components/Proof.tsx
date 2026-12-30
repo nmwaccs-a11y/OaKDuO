@@ -2,6 +2,8 @@
 
 import { useRef, useSyncExternalStore } from "react";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
+import { GrainRule } from "./GrainRule";
+import { RingEdge } from "./RingEdge";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./Proof.module.css";
 
@@ -76,6 +78,7 @@ export function Proof() {
 
   return (
     <section ref={root} className={styles.proof}>
+      <RingEdge ground="sapwood" />
       <div className="wrap">
         <div className={styles.top}>
           <SplitHeading>
@@ -92,9 +95,9 @@ export function Proof() {
         <ul className={styles.facts} data-ready={!!now} aria-hidden={!now}>
           {facts.map((f) => (
             <li key={f.text} data-item>
-              <span data-rule className={styles.rule} />
+              <GrainRule />
               <p className={styles.value}>
-                <span data-line>
+                <span data-line data-grain="">
                   {f.value}
                   {f.unit && <small>{f.unit}</small>}
                 </span>

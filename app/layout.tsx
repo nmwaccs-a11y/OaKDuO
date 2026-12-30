@@ -3,6 +3,7 @@ import { Instrument_Sans, Sora } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/Motion";
 import { Nav } from "@/components/Nav";
+import { Pointer } from "@/components/Pointer";
 import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <Pointer />
         </MotionProvider>
         <script
           type="application/ld+json"

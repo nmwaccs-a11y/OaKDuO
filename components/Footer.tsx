@@ -2,12 +2,24 @@
 
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { gsap, MOTION, useGSAP } from "@/lib/gsap";
-import { halfRing, WORD_LETTERS, WORD_WIDTH } from "@/lib/mark";
+import { gsap, MOTION, POINTER, useGSAP } from "@/lib/gsap";
+import { halfRing, WORD, WORD_LETTERS, WORD_WIDTH } from "@/lib/mark";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { Link } from "./Motion";
 import styles from "./Footer.module.css";
+
+/** Rings inside the letters, outermost first. */
+const CUT = [
+  [96, "sapwood"],
+  [82, "canopy"],
+  [70, "catkin"],
+  [56, "canopy"],
+  [43, "acorn"],
+  [33, "canopy"],
+  [20, "sapwood"],
+  [9, "canopy"],
+] as const;
 
 export function Footer() {
   const root = useRef<HTMLElement>(null);
@@ -30,6 +42,44 @@ export function Footer() {
           stagger: 0.12,
           scrollTrigger: { trigger: root.current, start: "top 85%", end: "bottom bottom", scrub: 0.6 },
         });
+      });
+      // The name is cut from the same tree: rings open inside the letters, around the pointer.
+      mm.add(POINTER, () => {
+        const word = root.current!.querySelector<SVGSVGElement>(`.${styles.word}`)!;
+        const rings = word.querySelector("[data-cut]");
+        const to = {
+          x: gsap.quickTo(rings, "x", { duration: 0.5, ease: "power3" }),
+          y: gsap.quickTo(rings, "y", { duration: 0.5, ease: "power3" }),
+        };
+        let inside = false;
+        const move = (e: PointerEvent) => {
+          if (e.pointerType === "touch") return;
+          const r = word.getBoundingClientRect();
+          const k = WORD_WIDTH / r.width;
+          const x = (e.clientX - r.left) * k;
+          const y = (e.clientY - r.top) * k - 102;
+          if (inside) {
+            to.x(x);
+            to.y(y);
+            return;
+          }
+          inside = true;
+          to.x(x, x);
+          to.y(y, y);
+          gsap.to("[data-cut] > *", { scale: 1, duration: 1.3, ease: "rest", stagger: { each: 0.03, from: "end" }, overwrite: true });
+        };
+        const leave = () => {
+          inside = false;
+          gsap.to("[data-cut] > *", { scale: 0, duration: 0.6, ease: "power3.in", stagger: 0.02, overwrite: true });
+        };
+        gsap.set("[data-cut] > *", { scale: 0, svgOrigin: "0 0" });
+        gsap.set(rings, { visibility: "visible" });
+        word.addEventListener("pointermove", move);
+        word.addEventListener("pointerleave", leave);
+        return () => {
+          word.removeEventListener("pointermove", move);
+          word.removeEventListener("pointerleave", leave);
+        };
       });
     },
     { scope: root, dependencies: [pathname], revertOnUpdate: true },
@@ -80,10 +130,24 @@ export function Footer() {
         </nav>
       </div>
       <div className="wrap">
-        <svg viewBox={`0 -102 ${WORD_WIDTH} 104`} aria-hidden="true" className={styles.word}>
+        <svg viewBox={`0 -102 ${WORD_WIDTH} 104`} aria-hidden="true" className={styles.word} data-cut-word="">
           {WORD_LETTERS.map((d, i) => (
             <path key={i} data-letter d={d} fill="var(--canopy)" />
           ))}
+          <clipPath id="foot-word">
+            <path d={WORD} />
+          </clipPath>
+          <g clipPath="url(#foot-word)">
+            <g data-cut visibility="hidden">
+              {CUT.map(([r, colour]) => (
+                <g key={r}>
+                  <path d={`M-1 ${-r}A${r} ${r} 0 0 0 -1 ${r}z`} fill="var(--canopy)" stroke="var(--acorn)" strokeWidth="1.1" />
+                  <path d={`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}z`} fill={`var(--${colour})`} />
+                  <path d={`M-.5 ${-r}V${r}`} stroke="var(--acorn)" />
+                </g>
+              ))}
+            </g>
+          </g>
         </svg>
         <p className={styles.legal}>
           © {site.name}

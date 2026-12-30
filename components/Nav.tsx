@@ -67,11 +67,11 @@ export function Nav() {
   return (
     <header className={styles.header} data-hidden={hidden && !open} data-open={open} data-clear={top} data-ink={ink}>
       <nav aria-label="Main" className={`wrap ${styles.bar}`}>
-        <Link href="/" className={styles.logo} onClick={close} aria-label="OaKDuO Technologies, home">
+        <Link href="/" className={styles.logo} data-pointer="plain" onClick={close} aria-label="OaKDuO Technologies, home">
           <Logo full rings={plain ? "currentColor" : undefined} leaf={ink === "dark" ? "currentColor" : undefined} />
         </Link>
         <div ref={panel} id="menu" className={styles.panel}>
-          <ul className={styles.links}>
+          <ul className={styles.links} data-pointer="small">
             {LINKS.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} onClick={close}>

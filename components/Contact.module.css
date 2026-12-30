@@ -1,4 +1,6 @@
 .contact {
+  --grain-line: var(--acorn);
+  --grain-one: var(--sapwood);
   position: relative;
   padding: var(--band) 0 calc(var(--band) * 0.5);
   background: var(--acorn);
