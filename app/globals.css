@@ -193,17 +193,21 @@ html.lenis body {
     radial-gradient(circle at 100% var(--gy), transparent calc(var(--gr) - 1px), var(--canopy) var(--gr)),
     repeating-radial-gradient(circle at 100% var(--gy), var(--canopy) 0 var(--step), var(--cut) calc(var(--step) + 0.7px) calc(var(--step) + 1.7px), var(--canopy) calc(var(--step) + 2.4px)),
     radial-gradient(circle at 0 var(--gy), transparent calc(var(--gr) - 1px), var(--canopy) var(--gr)),
-    repeating-radial-gradient(circle at 0 var(--gy), var(--one) 0 var(--band-w), var(--canopy) 0 calc(var(--band-w) * 2), var(--two) 0 calc(var(--band-w) * 3), var(--canopy) 0 calc(var(--band-w) * 4));
+    repeating-radial-gradient(circle at 0 var(--gy), var(--one) 0 var(--band-w), var(--canopy) 0 calc(var(--band-w) * 2), var(--two) 0 calc(var(--band-w) * 3), var(--canopy) 0 calc(var(--band-w) * 4)),
+    /* Fills the gap wherever the rings do not reach, so lines further away stay whole. */
+    radial-gradient(circle at var(--gx) var(--gy), transparent calc(var(--gr) - 1px), var(--canopy) var(--gr));
   background-size:
     max(0px, var(--gx)) 100%,
     max(0px, var(--gx)) 100%,
+    100% 100%,
     100% 100%,
     100% 100%;
   background-position:
     0 0,
     0 0,
     calc(var(--gx) + var(--gap)) 0,
-    calc(var(--gx) + var(--gap)) 0;
+    calc(var(--gx) + var(--gap)) 0,
+    0 0;
   background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;

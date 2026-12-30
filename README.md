@@ -72,6 +72,7 @@ One idea runs through all of it: the pointer is a knot in the wood.
 
 ## Motion rules
 
+- An effect may stop only its own animation. `overwrite: true` on an element that something else also moves freezes it half way.
 - Everything grows in rings from a middle: pictures, scene changes and page changes. Keep to that before adding a new effect.
 - Every animation sits behind a media query in `lib/gsap.ts`. People who ask for less motion get a complete, still page.
 - Pinned scenes need at least 540px of height (620px on a phone), so a phone on its side gets the plain layout.
