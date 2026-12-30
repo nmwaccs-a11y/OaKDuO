@@ -5,6 +5,7 @@ import { gsap, MOTION, useGSAP } from "@/lib/gsap";
 import { site } from "@/lib/site";
 import { SubmitButton } from "./Button";
 import { DrawnMark } from "./Mark";
+import { RingEdge } from "./RingEdge";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./Contact.module.css";
 
@@ -84,6 +85,7 @@ export function Contact({ topic, heading = "What’s slowing you down?" }: { top
 
   return (
     <section ref={root} id="contact" tabIndex={-1} className={styles.contact}>
+      <RingEdge ground="acorn" />
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.side}>
           <SplitHeading className={styles.heading}>{heading}</SplitHeading>

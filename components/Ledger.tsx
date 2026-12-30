@@ -66,7 +66,7 @@ export function Ledger() {
   };
 
   return (
-    <div className={styles.ledger} role="group" aria-label="Ledger, a working ERP concept with sample data">
+    <div className={styles.ledger} data-alone="" role="group" aria-label="Ledger, a working ERP concept with sample data">
       <div className={styles.head}>
         <strong>Ledger</strong>
         <span>Today, sample data</span>

@@ -1,4 +1,5 @@
 .proof {
+  position: relative;
   padding: var(--band) 0;
   background: var(--sapwood);
   color: var(--canopy);
@@ -42,16 +43,9 @@
   padding-top: 22px;
 }
 
-.rule {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: var(--canopy);
-  transform-origin: left;
-}
-
 .value {
   overflow: hidden;
+  padding-bottom: 0.06em;
   font: 600 clamp(84px, 14vw, 270px) / 1 var(--font-display);
   letter-spacing: -0.075em;
   font-variant-numeric: lining-nums;
@@ -59,7 +53,6 @@
 
 .value span {
   display: block;
-  padding-bottom: 0.06em;
 }
 
 .facts small {

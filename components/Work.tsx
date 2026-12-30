@@ -6,6 +6,7 @@ import { AcornRun } from "./AcornRun";
 import { ButtonLink } from "./Button";
 import { Identity } from "./Identity";
 import { Ledger } from "./Ledger";
+import { RingEdge } from "./RingEdge";
 import { SplitHeading } from "./SplitHeading";
 import styles from "./Work.module.css";
 
@@ -19,6 +20,7 @@ export function Work() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const slice = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -26,9 +28,17 @@ export function Work() {
       mm.add(DESKTOP, () => {
         stage.current!.dataset.pinned = "true";
         const distance = () => track.current!.scrollWidth - window.innerWidth;
-        const slide = gsap.to(track.current, {
-          x: () => -distance(),
-          ease: "none",
+        // A slice of oak rolls along under the work, one turn for every length of its own edge.
+        const log = slice.current!;
+        const roll = (part: number) => {
+          const size = log.offsetWidth;
+          const run = (window.innerWidth + size) * part - size;
+          gsap.set(log, { x: run, rotation: (run / (Math.PI * size)) * 360 });
+        };
+        roll(0);
+        const reel = { at: 0 };
+        const slide = gsap.timeline({
+          defaults: { ease: "none", duration: 1 },
           scrollTrigger: {
             trigger: root.current,
             pin: stage.current,
@@ -38,6 +48,7 @@ export function Work() {
             invalidateOnRefresh: true,
           },
         });
+        slide.to(track.current, { x: () => -distance() }, 0).to(reel, { at: 1, onUpdate: () => roll(reel.at) }, 0);
         // Keyboard focus inside the track has to bring its panel into view.
         const el = track.current!;
         const focus = (e: FocusEvent) => {
@@ -60,6 +71,7 @@ export function Work() {
 
   return (
     <section ref={root} id="work" tabIndex={-1} className={styles.work}>
+      <RingEdge ground="acorn" />
       <div ref={stage} className={styles.stage}>
         <div ref={track} className={styles.track}>
           <div className={styles.intro}>
@@ -81,9 +93,20 @@ export function Work() {
           ))}
 
           <div data-panel className={styles.next}>
-            <p>The next one could be yours.</p>
+            <p data-grain="">The next one could be yours.</p>
             <ButtonLink href="/#contact" variant="canopy">Start a project</ButtonLink>
           </div>
+        </div>
+        <div ref={slice} className={styles.slice} aria-hidden="true">
+          <svg viewBox="-50 -50 100 100">
+            <circle r="50" fill="var(--canopy)" />
+            <circle r="42" fill="var(--sapwood)" />
+            <circle r="35" cx="1" fill="var(--canopy)" />
+            <circle r="26" cx="2" fill="var(--catkin)" />
+            <circle r="18" cx="3" fill="var(--canopy)" />
+            <circle r="9" cx="4" fill="var(--acorn)" />
+            <path d="M4 0 46 -14" stroke="var(--canopy)" strokeWidth="5" strokeLinecap="round" />
+          </svg>
         </div>
       </div>
     </section>

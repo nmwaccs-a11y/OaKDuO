@@ -38,6 +38,13 @@ export type RingState = {
   knotX: number;
   knotY: number;
   knot: number;
+  /** A tap on the wood: where, how far its ripple has run in shape widths, and how strong it still is. */
+  tapX: number;
+  tapY: number;
+  tapRun: number;
+  tap: number;
+  /** Scroll speed, -1 to 1. The outer rings are heavier, so they trail behind. */
+  lean: number;
   /** Gap at the seam in CSS pixels. */
   gap: number;
   time: number;
@@ -89,8 +96,8 @@ const FRAGMENT = `#version 300 es
 precision highp float;
 precision highp sampler2DArray;
 uniform sampler2DArray fields;
-uniform vec2 centre, knotAt;
-uniform float height, size, dpr, reach, flood, knot, gap, time, turn, reachFar;
+uniform vec2 centre, knotAt, tapAt;
+uniform float height, size, dpr, reach, flood, knot, gap, time, turn, reachFar, tapRun, tap, lean;
 uniform vec2 layer;
 uniform vec3 floodColor;
 uniform vec4 quiet; // left, top, right, bottom of the words
@@ -113,7 +120,7 @@ float hollow(float l, vec2 p){
   if (l < .5 || l > 5.5) return 1.;
   if (l > 2.5 && l < 3.5) return 1. - step(p.x, .8) * step(p.y, .64);
   if (l > 3.5 && l < 4.5) return 1. - step(p.x, .53) * step(p.y, .85);
-  return step(.66, length(p));
+  return step(l > 4.5 ? .7 : .66, length(p));
 }
 vec3 paint(vec3 C[11], float d, float t, float e, float side, float px, float calm, float hollow){
   // Solid side
@@ -140,6 +147,11 @@ void main(){
   float d = mix(shape(p, layer.x), shape(p, layer.y), m);
   float g = grain(p);
   d += g * .075 * smoothstep(.02, 1.4, d);
+  // The shape itself never moves: whatever passes through starts beyond its edge.
+  float free = smoothstep(.02, .7, d);
+  d -= lean * p.y * .2 * free;
+  float w = (length(frag - tapAt) / size - tapRun) / .34;
+  d -= tap * exp(-w * w) * free;
   // Rings close around the pointer as they do around a knot.
   float k = length(frag - knotAt) / size + mix(reachFar + 1.5, .42, knot);
   float h = max(1.1 - abs(d - k), 0.) / 1.1;
@@ -223,6 +235,10 @@ export function createRings(canvas: HTMLCanvasElement, fields: Float32Array): Re
       gl.uniform1f(u("reachFar"), far / (s.size * ratio) + 0.95);
       gl.uniform1f(u("flood"), s.flood);
       gl.uniform1f(u("knot"), s.knot);
+      gl.uniform2f(u("tapAt"), s.tapX * ratio, s.tapY * ratio);
+      gl.uniform1f(u("tapRun"), s.tapRun);
+      gl.uniform1f(u("tap"), s.tap);
+      gl.uniform1f(u("lean"), s.lean);
       gl.uniform1f(u("gap"), s.gap * ratio);
       gl.uniform1f(u("time"), s.time);
       gl.uniform1f(u("turn"), s.turn);

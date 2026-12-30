@@ -87,6 +87,9 @@ export function Rings({
     const base = { x: 0, y: 0, size: 1 };
     const intro = { value: still ? 1 : 0 };
     const knot = { x: 0, y: 0, value: 0 };
+    const tap = { x: 0, y: 0, run: 0, value: 0 };
+    let lean = 0;
+    let scrolled = window.scrollY;
     const quiet: RingState["quiet"] = [-9e4, -9e4, -8e4, -8e4];
 
     // The drift's own time, so stopping and starting never makes it jump.
@@ -114,6 +117,11 @@ export function Rings({
         knotX: knot.x,
         knotY: knot.y,
         knot: knot.value,
+        tapX: tap.x,
+        tapY: tap.y,
+        tapRun: tap.run,
+        tap: tap.value,
+        lean,
         gap: Math.max(3, size * 0.055),
         time: clock,
         quiet,
@@ -172,8 +180,12 @@ export function Rings({
           renderer?.resize(width, height, ratio);
         } else tired = true;
       }
+      const speed = (window.scrollY - scrolled) / Math.max(delta, 8);
+      scrolled = window.scrollY;
+      lean += (gsap.utils.clamp(-1, 1, speed / 3) - lean) * (1 - Math.exp(-delta / 170));
+      if (Math.abs(lean) < 0.002) lean = 0;
       const s = live.current;
-      const now = s.turn * 7 + s.flood * 11 + s.grown * 13 + s.zoom * 17 + intro.value * 19 + knot.x + knot.y * 1.3 + knot.value * 23 + SHAPES.indexOf(s.from) * 29;
+      const now = s.turn * 7 + s.flood * 11 + s.grown * 13 + s.zoom * 17 + intro.value * 19 + knot.x + knot.y * 1.3 + knot.value * 23 + lean * 31 + tap.run * 37 + SHAPES.indexOf(s.from) * 29;
       const moved = Math.abs(now - seenLast) > 1e-4;
       seenLast = now;
       drew = moved || (!tired && !drew);
@@ -184,6 +196,7 @@ export function Rings({
       if (on === ticking) return;
       ticking = on;
       last = performance.now();
+      scrolled = window.scrollY;
       drew = false;
       if (on) gsap.ticker.add(tick);
       else gsap.ticker.remove(tick);
@@ -255,17 +268,28 @@ export function Rings({
       section?.addEventListener("pointerleave", leave);
     }
 
+    // Tap the wood anywhere, finger or mouse, and a ripple runs out through the rings.
+    const knock = (e: MouseEvent) => {
+      if (!e.clientX && !e.clientY) return;
+      const r = box.getBoundingClientRect();
+      tap.x = e.clientX - r.left;
+      tap.y = e.clientY - r.top;
+      gsap.fromTo(tap, { run: 0, value: 0.34 }, { run: Math.hypot(width, height) / base.size, value: 0, duration: 2.1, ease: "power1.out", overwrite: true });
+    };
+    if (!still) section?.addEventListener("click", knock);
+
     return () => {
       dead = true;
       seen = false;
       run();
-      gsap.killTweensOf([intro, knot]);
+      gsap.killTweensOf([intro, knot, tap]);
       near.disconnect();
       onScreen.disconnect();
       sized.disconnect();
       document.removeEventListener("visibilitychange", run);
       section?.removeEventListener("pointermove", move);
       section?.removeEventListener("pointerleave", leave);
+      section?.removeEventListener("click", knock);
       renderer?.destroy();
     };
   }, [words]);

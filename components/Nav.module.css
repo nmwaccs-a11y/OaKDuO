@@ -65,10 +65,6 @@
   .panel > a {
     --face: var(--acorn);
   }
-
-  .panel > a:hover {
-    --face: var(--catkin);
-  }
 }
 
 .links {
@@ -172,6 +168,7 @@
 
   .panel > a {
     --face: var(--canopy);
+    --fill: var(--leaf);
     color: var(--sapwood);
     margin-top: 28px;
   }

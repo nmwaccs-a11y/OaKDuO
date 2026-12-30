@@ -1,6 +1,7 @@
 :root {
   /* From the brand guide. Green belongs to the pictures and the ink; the page is sapwood, with acorn for the bold moments. */
   --canopy: #0e2a22;
+  --leaf: #1b5a43;
   --acorn: #e58a4c;
   --catkin: #d9e85b; /* the logo's leaf on dark, and selected text */
   --sapwood: #f3f5ec;
@@ -151,4 +152,56 @@ html.lenis body {
 
 .lenis [data-lenis-prevent] {
   overscroll-behavior: contain;
+}
+
+/* Hover: rings that grow need numbers the browser can animate. */
+@property --gr {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --grow {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/*
+ * Grain in the letters around the pointer (Pointer.tsx): --gx and --gy place it, --gr is how far it reaches.
+ * Lines to its left, solid rings to its right, a gap between them. Sections may set their own three colours.
+ */
+[data-grain-on] {
+  /* Wide enough to read as rings, whatever the size of the letters. */
+  --step: max(0.085em, 10px);
+  --band-w: max(0.14em, 15px);
+  --cut: var(--grain-line, var(--sapwood));
+  --one: var(--grain-one, var(--acorn));
+  --two: var(--grain-two, var(--leaf));
+  color: transparent;
+  background-image:
+    radial-gradient(circle at 100% var(--gy), transparent calc(var(--gr) - 1px), var(--canopy) var(--gr)),
+    repeating-radial-gradient(circle at 100% var(--gy), var(--canopy) 0 var(--step), var(--cut) calc(var(--step) + 0.7px) calc(var(--step) + 1.7px), var(--canopy) calc(var(--step) + 2.4px)),
+    radial-gradient(circle at 0 var(--gy), transparent calc(var(--gr) - 1px), var(--canopy) var(--gr)),
+    repeating-radial-gradient(circle at 0 var(--gy), var(--one) 0 var(--band-w), var(--canopy) 0 calc(var(--band-w) * 2), var(--two) 0 calc(var(--band-w) * 3), var(--canopy) 0 calc(var(--band-w) * 4));
+  background-size:
+    max(0px, var(--gx)) 100%,
+    max(0px, var(--gx)) 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    0 0,
+    0 0,
+    calc(var(--gx) + 0.035em) 0,
+    calc(var(--gx) + 0.035em) 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Colour stops at the edge of the box, so the box makes room for tails and corners without moving anything. */
+[data-grain][data-grain-on],
+.line[data-grain-on] {
+  padding: 0.1em 0.1em 0.24em 0.04em;
+  margin: -0.1em -0.1em -0.24em -0.04em;
 }

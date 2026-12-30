@@ -1,4 +1,6 @@
 .footer {
+  --grain-line: var(--acorn);
+  --grain-one: var(--sapwood);
   position: relative;
   overflow: hidden;
   background: var(--acorn);

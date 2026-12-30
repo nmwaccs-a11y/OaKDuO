@@ -1,4 +1,6 @@
 .work {
+  --grain-line: var(--acorn);
+  --grain-one: var(--sapwood);
   position: relative;
   background: var(--acorn);
   color: var(--canopy);
@@ -6,6 +8,7 @@
 }
 
 .stage {
+  position: relative;
   overflow: hidden;
   background: var(--acorn);
 }
@@ -69,6 +72,20 @@
 .stage[data-pinned] {
   height: 100vh;
   height: 100svh;
+}
+
+/* Rolls along the bottom edge while the work slides by. */
+.slice {
+  display: none;
+}
+
+.stage[data-pinned] .slice {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(38px, 6.2vh, 64px);
+  pointer-events: none;
 }
 
 .stage[data-pinned] .track {

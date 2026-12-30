@@ -37,7 +37,7 @@
 
 .copy h1 {
   width: fit-content;
-  font-size: clamp(44px, min(6.1vw, 13vh), 168px);
+  font-size: clamp(44px, min(5.8vw, 12.6vh), 160px);
   line-height: 0.98;
 }
 

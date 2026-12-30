@@ -48,6 +48,22 @@ There are no pictures on the site. One small WebGL drawing (`lib/rings.ts`) grow
 
 If the logo or an icon changes, run `node studio/rings/fields.mjs`, then `node studio/rings/stills.mjs`. Both need Playwright with Chromium. The second also makes the share picture.
 
+## What follows the pointer and the scroll
+
+One idea runs through all of it: the pointer is a knot in the wood.
+
+| Effect | Where |
+| --- | --- |
+| The logo's halves travel beside a mouse and part to hold links; service links turn them into that service's icon | `components/Pointer.tsx`, `components/IconHalf.tsx` |
+| Big headings show their grain around the pointer. Add `data-grain` to any large text on a light ground; a section can set `--grain-line`, `--grain-one` and `--grain-two` | `components/Pointer.tsx`, end of `app/globals.css` |
+| Buttons fill with rings from where the pointer came in | `components/Button.module.css` |
+| Dividing lines open around the pointer | `components/GrainRule.tsx` |
+| Pointing at a service name lets it sprout inside the one on screen | `components/Services.tsx` |
+| The footer name shows rings inside its letters | `components/Footer.tsx` |
+| A click or tap on the rings sends a ripple out; fast scrolling makes the outer rings trail | `components/Rings.tsx`, `lib/rings.ts` |
+| Sections arrive as a swelling slice of trunk | `components/RingEdge.tsx` |
+| A slice of oak rolls under the studio work | `components/Work.tsx` |
+
 ## Motion rules
 
 - Everything grows in rings from a middle: pictures, scene changes and page changes. Keep to that before adding a new effect.
